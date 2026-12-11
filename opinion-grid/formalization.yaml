@@ -1,0 +1,114 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Convergence of the discrete Deffuant-Weisbuch opinion chain"
+  description: >-
+    The density-based Deffuant-Weisbuch model of opinion dynamics under bounded confidence on a
+    finite grid of n opinion classes, written by J. Lorenz (arXiv:0806.1587, section 3.2) as an
+    interactive Markov chain p(t+1) = p(t) B(p(t), eps) with an explicit transition matrix.
+    Lorenz conjectured that the chain converges to a fixed point from every initial distribution
+    (end of section 3.3.1; also Conjecture 3.4.3 of his 2007 dissertation). This project proves
+    the conjecture for every n, every nonnegative integer bound of confidence eps and every initial
+    distribution, for the chain defined by the paper's matrix entry by entry; it checks that the
+    matrix chain equals the paper's equation (7), and proves again the paper's characterisation
+    of the fixed points. Convergence also follows by a short telescoping argument from the
+    pairwise decrement of sum_k 2^k p_k in Lorenz's own proof of his Theorem 4 (the same calculation
+    is in his 2007 dissertation); the proof here uses
+    the second moment instead and gives explicit l1 movement and distance-to-limit bounds with
+    constant 2. The model is the midpoint rule with fair rounding, as in the paper; a
+    general convergence parameter mu is not treated, and nothing is proved about which fixed
+    point is reached, about the speed of convergence, or about the Hegselmann-Krause chain.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, physics.soc-ph]
+  msc2020: [91D30, 39A30, 37N40]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction.
+      notes: >-
+        The agents found the argument and wrote the Lean proofs. The author chose the problem,
+        directed the work, and takes responsibility for the statements, the proofs and how they
+        are described. Every proof is checked by the Lean kernel and depends only on propext,
+        Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    The review re-derived the proof, compared the Lean definitions with the paper's transition
+    matrix and equation (7) entry by entry, re-built the library file as it stood before staging and re-printed the axioms,
+    and tested an independent implementation of the matrix against equation (7) in exact
+    arithmetic. No human mathematician has reviewed the work.
+
+sources:
+  - title: "Convergence of the discrete Deffuant-Weisbuch interactive Markov chain (this project)"
+    type: original-proof
+    relationship: other
+    authors:
+      - "Michael R. Eaton"
+    note: >-
+      Proves a conjecture stated in the paper and the dissertation of Lorenz listed below. The
+      second moment decreases by at least half the l1 distance each round moves, so the
+      trajectory has finite length. In the proof of Theorem 4 of the paper, and of Theorem 3.4.2 of
+      the dissertation, Lorenz writes the one-step change in sum_k 2^k p_k as a sum of p_i p_j
+      times strictly negative coefficients over pairs with 2 <= abs(i-j) <= eps. Equation (7) then
+      bounds one-step movement by a constant times the nonnegative loss, and telescoping gives
+      finite total length; Lorenz did not draw that conclusion. The explicit constant 2 in the movement
+      and distance-to-limit bounds was not found stated earlier. No earlier explicit proof of
+      convergence of the exact chain (discrete time, midpoint rule with fair rounding, every n and
+      every nonnegative integer eps) was found in searches made in December 2026: the paper and the
+      relevant parts of the dissertation, further papers of Lorenz that describe convergence as
+      unproved, the related papers listed below, and the works citing them in an open citation
+      index, screened mostly by title, with abstracts and full texts read where a title suggested
+      relevance; and, on 11 December 2026, Mathlib, several public collections of formal and
+      machine-found proofs, the Palomar registry, Zenodo and DataCite deposits, MathOverflow,
+      Mathematics Stack Exchange and recent arXiv listings. Subscription databases, non-English
+      literature and the printed proceedings version of the 2008 paper were not searched, and one
+      closely related article (Bertotti and Delitala, Z. Angew. Math. Phys.,
+      doi:10.1007/s00033-009-0040-0) could not be obtained. The claim is that no earlier explicit
+      proof was located, not priority.
+  - title: "Fixed points in models of continuous opinion dynamics under bounded confidence"
+    type: paper
+    relationship: background
+    authors:
+      - "J. Lorenz"
+    url: "https://arxiv.org/abs/0806.1587"
+    author_endorsement: not-contacted
+    note: "Source of the transition matrix (section 3.2), of equation (7), of the fixed-point characterisation (Theorem 3) and of the conjecture (end of section 3.3.1). The proof of Theorem 4 contains the pairwise decrement of sum_k 2^k p_k from which convergence follows by a short finite-length argument; the paper does not draw that conclusion."
+  - title: "Repeated Averaging and Bounded Confidence: Modeling, Analysis and Simulation of Continuous Opinion Dynamics (dissertation, Universitaet Bremen, 2007)"
+    type: thesis
+    relationship: background
+    authors:
+      - "J. Lorenz"
+    url: "https://elib.suub.uni-bremen.de/diss/docs/00010668.pdf"
+    author_endorsement: not-contacted
+    note: "States the same conjecture earlier (Conjecture 3.4.3) and lists it among its open problems; its Theorem 3.4.2 (the chain has no nonconstant periodic orbit) is proved with the same pairwise decrement of sum_k 2^k p_k; defines the matrix for a general parameter mu and restricts the analysis to mu = 0.5."
+  - title: "On a class of dynamical systems with emerging cluster structure (J. Differential Equations 249 (2010), 2757-2770)"
+    type: paper
+    relationship: background
+    authors:
+      - "M. L. Bertotti"
+    url: "https://doi.org/10.1016/j.jde.2010.03.014"
+    author_endorsement: not-contacted
+    note: "Proves convergence for a closely related continuous-time system with monotone moments; that method carries over to the chain treated here."
+  - title: "Bifurcations and patterns in compromise processes (Physica D 183 (2003), 190-204)"
+    type: paper
+    relationship: background
+    authors:
+      - "E. Ben-Naim"
+      - "P. L. Krapivsky"
+      - "S. Redner"
+    url: "https://arxiv.org/abs/cond-mat/0212313"
+    author_endorsement: not-contacted
+    note: "Rate equations for the compromise model; a decreasing second moment for continuous opinions, an exponential weight in the discrete example."

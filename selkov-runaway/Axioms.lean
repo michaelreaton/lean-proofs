@@ -1,0 +1,25 @@
+module
+
+import Solution
+
+#print axioms SelkovRunaway.Statement.instance_runaway
+#print axioms SelkovRunaway.Statement.instance_open_set
+#print axioms SelkovRunaway.Statement.instance_steadyState
+#print axioms SelkovRunaway.Statement.runaway_general
+#print axioms SelkovRunaway.Statement.exists_unbounded_positive_solution
+#print axioms SelkovRunaway.Statement.unbounded_of_supply_gt
+#print axioms SelkovRunaway.Statement.solution_unique
+#print axioms SelkovRunaway.selkov_instance_runaway
+#print axioms SelkovRunaway.selkov_instance_runaway_explicit
+#print axioms SelkovRunaway.instance_steadyState
+#print axioms SelkovRunaway.isOpen_initialOpenSet
+#print axioms SelkovRunaway.initialOpenSet_nonempty
+#print axioms SelkovRunaway.selkov_runaway_of_admissible
+#print axioms SelkovRunaway.exists_admissible
+#print axioms SelkovRunaway.selkov_runaway_general
+#print axioms SelkovRunaway.exists_unbounded_positive_solution
+#print axioms SelkovRunaway.IsForwardSolution.enzyme_conserved
+#print axioms SelkovRunaway.IsForwardSolution.tendsto_atTop_of_supply_gt
+#print axioms SelkovRunaway.IsForwardSolution.unique
+#print axioms SelkovRunaway.OdeTrappingRegion.exists_solution_Icc_of_trap
+#print axioms SelkovRunaway.OdeTrappingRegion.exists_solution_Ici_of_forall_Icc

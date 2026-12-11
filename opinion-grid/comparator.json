@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpinionGrid.Statement.matrix_chain_converges",
+    "OpinionGrid.Statement.matrix_step_eq_step",
+    "OpinionGrid.Statement.converges",
+    "OpinionGrid.Statement.simplex_invariant",
+    "OpinionGrid.Statement.fixed_points"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

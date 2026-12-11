@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SelkovRunaway.Statement.instance_runaway",
+    "SelkovRunaway.Statement.instance_open_set",
+    "SelkovRunaway.Statement.instance_steadyState",
+    "SelkovRunaway.Statement.runaway_general",
+    "SelkovRunaway.Statement.exists_unbounded_positive_solution",
+    "SelkovRunaway.Statement.unbounded_of_supply_gt",
+    "SelkovRunaway.Statement.solution_unique"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

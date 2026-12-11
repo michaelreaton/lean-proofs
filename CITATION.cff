@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these proofs, please cite this repository."
+type: software
+title: "Machine-checked proofs in Lean 4"
+authors:
+  - family-names: Eaton
+    given-names: "Michael R."
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal proof
+  - Selkov model
+  - glycolysis
+  - opinion dynamics
+  - bounded confidence
+abstract: >-
+  Machine-checked proofs (Lean 4, Mathlib), one project per result. (1) The five-variable
+  Selkov model of glycolysis, with positive rate constants, positive total enzyme and whole
+  cooperativity gamma >= 2, has unbounded positive solutions whenever
+  k_1 v_1 < k_{-3} (k_{-1} + k_2): a conditional affirmative answer to a question stated as open
+  by Brechmann and Rendall (2021). (2) For every finite grid and every nonnegative integer bound of
+  confidence, the discrete Deffuant-Weisbuch opinion chain of Lorenz (arXiv:0806.1587) converges
+  to a fixed point from every initial distribution, as Lorenz conjectured; convergence also
+  follows from the Lyapunov decrement in his proof of Theorem 3.4.2 of his 2007 dissertation and of
+  Theorem 4 of that paper, and the proof here
+  gives explicit l1 bounds from the second moment.

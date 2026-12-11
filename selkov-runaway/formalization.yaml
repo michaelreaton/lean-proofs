@@ -1,0 +1,94 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Runaway solutions of the five-variable Selkov model of glycolysis"
+  description: >-
+    The five-variable mass-action model of Selkov for glycolytic oscillations, in the form of
+    equations (1)-(5) of Brechmann and Rendall (arXiv:2003.07140), with substrate s_1, product
+    s_2 and enzyme states x_1, x_2, e. Brechmann and Rendall proved that the two-variable
+    reductions of this model have unbounded solutions and stated as open whether the
+    five-variable system does. This project answers that question affirmatively under a
+    sufficient condition on the rate constants: for all positive rate
+    constants, total enzyme E > 0 and whole cooperativity gamma >= 2 with
+    k_1 v_1 < k_{-3} (k_{-1} + k_2), there is an explicit region of initial conditions from which
+    the solution exists for all time, stays positive, has s_1 -> infinity and
+    s_2, x_1, x_2 -> 0, e -> E, and is unique. For one numerical instance (gamma = 2,
+    v_1 = 1/4, all other constants 1, E = 1) the region is fully explicit, contains a nonempty
+    open set of the four coordinates (s_1, s_2, x_1, x_2), the fifth being fixed by conservation
+    of the enzyme, the substrate stays within 1/10 of s_1(0) + t/4, and the same system has a
+    positive steady state. Separately, for every natural gamma, if k_2 >= 0 and v_1 > k_2 E, where
+    E = e(0) + x_1(0) + x_2(0) for the solution in question, then s_1 tends to infinity along
+    every solution on [0, infinity) with x_1(t) >= 0 and e(t) >= 0 for all t >= 0; this needs no
+    condition on the other rate constants. The condition k_1 v_1 < k_-3 (k_-1 + k_2) is sufficient for the
+    runaway described first; when it fails, those results say nothing, and the separate supply
+    statement may still apply.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, q-bio.MN]
+  msc2020: [34C11, 92C45, 34D05]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction.
+      notes: >-
+        The agents found the trapping region and wrote the Lean proofs. The author chose the
+        problem, directed the work, and takes responsibility for the statements, the proofs and
+        how they are described. Every proof is checked by the Lean kernel and depends only on
+        propext, Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    The review re-built the project, re-printed the axioms, compared the Lean definition of a
+    solution with the published equations term by term, and compared every statement of record
+    with its informal description. No human mathematician has reviewed the work.
+
+sources:
+  - title: "Unbounded solutions of the five-variable Selkov model (this project)"
+    type: original-proof
+    relationship: other
+    authors:
+      - "Michael R. Eaton"
+    note: >-
+      A conditional affirmative answer, under the sufficient condition
+      k_1 v_1 < k_{-3} (k_{-1} + k_2), to a question stated as open in the conclusions (section 7)
+      of the paper of Brechmann and Rendall listed below, who proved unbounded solutions for the
+      two-variable reductions. No earlier proof or statement of the conditional five-variable
+      results (the general trapped family, the positive unbounded solution and the explicit
+      instance) was found in searches made in December 2026: both versions of that paper, the
+      lists of works citing it and the authors' 2018 paper in an open citation index by title and
+      abstract, and an arXiv search; and, on 11 December 2026, Mathlib, several public collections
+      of formal and machine-found proofs, the Palomar registry, Zenodo and DataCite deposits,
+      MathOverflow, Mathematics Stack Exchange and recent arXiv listings. Selkov's 1968 paper, the
+      full text of most citing papers and subscription databases were not read, so the confidence
+      that the result is not in print is moderate. The supply-above-turnover statement, the
+      steady-state calculation and uniqueness are direct consequences of the published equations
+      and standard theory of differential equations and are not claimed as contributions. The
+      argument is a standard trapping-region argument and is not deep.
+  - title: "Unbounded solutions of models for glycolysis (J. Math. Biol. 82 (2021), no. 1)"
+    type: paper
+    relationship: background
+    authors:
+      - "P. Brechmann"
+      - "A. D. Rendall"
+    url: "https://arxiv.org/abs/2003.07140"
+    author_endorsement: not-contacted
+    note: "Source of the equations (1)-(5) used here and of the open question."
+  - title: "Self-oscillations in glycolysis. I. A simple kinetic model (Eur. J. Biochem. 4 (1968), 79-86)"
+    type: paper
+    relationship: background
+    authors:
+      - "E. E. Sel'kov"
+    author_endorsement: not-contacted
+    note: "The original model. Not read; the equations are taken from Brechmann and Rendall, who correct two factors in it."
