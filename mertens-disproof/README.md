@@ -4,6 +4,9 @@ We proved in Lean 4, using a kernel-checked numerical certificate, that $M(x)>1.
 
 Lean 4 verifies, on its three standard axioms, that the least positive integer n with M(n)² > n is at most exp(10^238), an explicit upper bound far weaker than the published bound exp(1.96 × 10^19) of Kim and Nguyen, which is stated for the least real x > 1 with |M(x)| ≥ √x. The proof gives existence and an upper bound. The value of that integer, the sign of its Mertens sum, and any narrow window for its location remain undetermined here.
 
+A four-page paper on this formalisation is in
+[paper/mertens-lean-paper.pdf](paper/mertens-lean-paper.pdf).
+
 ## The problem
 
 The Mertens function `M(x)` is the sum of the Möbius function over the integers from 1 through
