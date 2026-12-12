@@ -1,0 +1,93 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "A normalised period-doubling fixed point and its spectrum"
+  description: >-
+    A Lean 4 formalisation of a coefficient-space version of Lanford's existence and
+    hyperbolicity result for the Feigenbaum period-doubling fixed point (Bull. Amer. Math. Soc.
+    6 (1982), 427-434), on the normalised weighted Taylor-coefficient Banach space, with rigorous
+    enclosures for alpha and delta and an explicit stable power bound with rate 4/25; and the
+    invariant splitting with the spectrum outside the closed radius-4/25 disc, which consists of
+    exactly alpha^2 and delta. No new mathematics is claimed. Uniqueness, identification with
+    Lanford's particular fixed point, analyticity on |z| < sqrt 8, the negative Schwarzian, the
+    supremum-norm spectrum, compactness, the spectrum inside the disc and Lanford's Theorems 4
+    and 5 are outside the result.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.FA]
+  msc2020: [37E20, 37F25, 65G20]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents wrote the Lean proofs and computed the candidate fixed point, eigenpair and
+        change of coordinates in floating point and exact rational arithmetic outside Lean; those
+        numbers enter Lean as literals and nothing about them is trusted. The author directed the
+        work and takes responsibility for the statements, the proofs and their description.
+        Finite rational comparisons are decided in the kernel with decide +kernel. Every proof is
+        checked by the Lean kernel and depends only on propext, Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    Two reviews re-printed the axioms, replayed the modules with the kernel checker, read the
+    statements field by field against Lanford's paper, regenerated the certificates, rechecked
+    the finite column bounds in independent rational arithmetic, computed the fixed point and its
+    spectrum independently by Chebyshev collocation, and surveyed public prior work. No human
+    mathematician has reviewed the work.
+
+sources:
+  - title: "A computer-assisted proof of the Feigenbaum conjectures"
+    type: paper
+    relationship: background
+    authors: ["O. E. Lanford III"]
+    url: "https://doi.org/10.1090/S0273-0979-1982-15008-X"
+    note: "Bull. Amer. Math. Soc. (N.S.) 6 (1982), 427-434. The result of which a coefficient-space version is formalised here."
+  - title: "Quantitative universality for a class of nonlinear transformations"
+    type: paper
+    relationship: background
+    authors: ["M. J. Feigenbaum"]
+    url: "https://doi.org/10.1007/BF01020332"
+    note: "J. Statist. Phys. 19 (1978), 25-52."
+  - title: "The universal metric properties of nonlinear transformations"
+    type: paper
+    relationship: background
+    authors: ["M. J. Feigenbaum"]
+    url: "https://doi.org/10.1007/BF01107909"
+    note: "J. Statist. Phys. 21 (1979), 669-706."
+  - title: "A complete proof of the Feigenbaum conjectures"
+    type: paper
+    relationship: background
+    authors: ["J.-P. Eckmann", "P. Wittwer"]
+    url: "https://doi.org/10.1007/BF01013368"
+    note: "J. Statist. Phys. 46 (1987), 455-475."
+  - title: "Rigorous computer-assisted bounds on renormalisation fixed point functions, eigenfunctions, and universal constants"
+    type: paper
+    relationship: background
+    authors: ["A. Burbanks", "A. Osbaldestin", "J. Thurlby"]
+    url: "https://arxiv.org/abs/2103.05991"
+    note: "The space and operator used here (section 2); alpha^2 and delta as the only eigenvalues outside the unit disc (section 3)."
+  - title: "Validated enclosure of renormalization fixed points via Chebyshev series and the DFT"
+    type: paper
+    relationship: background
+    authors: ["M. Breden", "J. Gonzalez", "J. D. Mireles James"]
+    url: "https://doi.org/10.1007/s10208-026-09763-9"
+    note: "Found. Comput. Math. (2026); arXiv:2409.20457v2, Theorem 7.2. Enclosures to 500 digits."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies l^1 spaces, bounded operators, spectra and the analysis used."
