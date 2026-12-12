@@ -1,0 +1,84 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Universal optimality of the 600-cell"
+  description: >-
+    A Lean 4 proof of the 600-cell case of the universal optimality theorem of Cohn and Kumar
+    (J. Amer. Math. Soc. 20 (2007), Theorem 1.2 and section 7). Among 120-point subsets of the unit
+    sphere in R^4, the vertices of the regular 600-cell minimise the energy
+    sum_{i != j} f(|x_i - x_j|^2) of every completely monotonic potential f of squared distance,
+    and for strictly completely monotonic f they are the unique minimiser up to orthogonal
+    transformations. Formalisation of known mathematics; no new mathematics is claimed. The cells,
+    faces and symmetry group of the 600-cell are outside the formalisation, and the general
+    Cohn-Kumar theorem for sharp configurations is not formalised.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [52C17, 52B11, 94B65]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents wrote the Lean proofs, following the route sketched by Cohn and Woo. The author
+        directed the work and takes responsibility for the statements, the proofs and their
+        description. Five finite facts are decided in the kernel with decide +kernel. Every proof
+        is checked by the Lean kernel and depends only on propext, Classical.choice and
+        Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    The review re-printed the axioms, restated the theorem with every project definition unfolded,
+    compared the statement with Theorem 1.2 and section 7 of Cohn and Kumar symbol by symbol,
+    checked the coordinates against an independent construction of the binary icosahedral group,
+    recomputed the certificates numerically, tested competing configurations, and surveyed public
+    prior work. No human mathematician has reviewed the work.
+
+sources:
+  - title: "Universally optimal distribution of points on spheres"
+    type: paper
+    relationship: background
+    authors: ["H. Cohn", "A. Kumar"]
+    url: "https://doi.org/10.1090/S0894-0347-06-00546-7"
+    note: "J. Amer. Math. Soc. 20 (2007), 99-148. Theorem 1.2 and section 7: the theorem formalised here."
+  - title: "Three-point bounds for energy minimization"
+    type: paper
+    relationship: background
+    authors: ["H. Cohn", "J. Woo"]
+    url: "https://doi.org/10.1090/S0894-0347-2012-00737-1"
+    note: "J. Amer. Math. Soc. 25 (2012), 929-958. Appendix C sketches the Newton-product route followed here."
+  - title: "Packing of spheres in spaces of constant curvature"
+    type: paper
+    relationship: background
+    authors: ["K. Böröczky"]
+    url: "https://doi.org/10.1007/BF01902361"
+    note: "Acta Math. Acad. Sci. Hungar. 32 (1978), 243-261. Cited by Cohn and Kumar for the uniqueness of the 120-point code."
+  - title: "Uniqueness of the 120-point spherical 11-design in four dimensions"
+    type: paper
+    relationship: background
+    authors: ["P. Boyvalenkov", "D. Danev"]
+    url: "https://doi.org/10.1007/PL00000504"
+    note: "Arch. Math. (Basel) 77 (2001), 360-368. Cited by Cohn and Kumar for the uniqueness of the 120-point code."
+  - title: "openai/math, manuscript family 090: universal optimality of the triangular lattice"
+    type: repository
+    relationship: background
+    url: "https://github.com/openai/math"
+    note: "OAI.AtomicTriangular.universal_energy_minimum: a Lean universal-optimality proof for another configuration. Not checked here."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies Euclidean space, iterated derivatives and the analysis used."
