@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MertensDisproof.Statement.mertensConjecture_false",
+    "MertensDisproof.Statement.mertens_large",
+    "MertensDisproof.Statement.mertens_frequently_gt_109",
+    "MertensDisproof.Statement.mertens_frequently_lt_109",
+    "MertensDisproof.Statement.odlyzko_te_riele"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

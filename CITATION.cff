@@ -5,6 +5,7 @@ title: "Machine-checked proofs in Lean 4"
 authors:
   - family-names: Eaton
     given-names: "Michael R."
+    orcid: "https://orcid.org/0009-0003-8924-7754"
 license: Apache-2.0
 keywords:
   - Lean 4
@@ -14,6 +15,9 @@ keywords:
   - glycolysis
   - opinion dynamics
   - bounded confidence
+  - Mertens conjecture
+  - Mertens function
+  - Riemann zeta function
 abstract: >-
   Machine-checked proofs (Lean 4, Mathlib), one project per result. (1) The five-variable
   Selkov model of glycolysis, with positive rate constants, positive total enzyme and whole
@@ -24,4 +28,9 @@ abstract: >-
   to a fixed point from every initial distribution, as Lorenz conjectured; convergence also
   follows from the Lyapunov decrement in his proof of Theorem 3.4.2 of his 2007 dissertation and of
   Theorem 4 of that paper, and the proof here
-  gives explicit l1 bounds from the second moment.
+  gives explicit l1 bounds from the second moment. (3) The Mertens conjecture is false: a
+  formalisation of the disproof of Odlyzko and te Riele (1985), with M(x) > 1.09 sqrt(x) and
+  M(x) < -1.09 sqrt(x) each for arbitrarily large x, and an explicit bound exp(10^238) on the
+  least positive integer n with M(n)^2 > n, from a certificate that the Lean kernel checks for
+  the first 500 positive critical-line zeros of the zeta function. Known mathematics; the published bound of Kim and
+  Nguyen (arXiv:2502.21021) is far smaller.

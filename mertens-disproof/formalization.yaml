@@ -1,0 +1,136 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "The Mertens conjecture is false"
+  description: >-
+    We proved in Lean 4, using a kernel-checked numerical certificate, that $M(x)>1.09\sqrt{x}$ and $M(x)<-1.09\sqrt{x}$ each occur for arbitrarily large $x$, formalizing Odlyzko and te Riele’s disproof of the Mertens conjecture.
+    Lean 4 verifies, on its three standard axioms, that the least positive integer n with M(n)² > n is at most exp(10^238), an explicit upper bound far weaker than the published bound exp(1.96 × 10^19) of Kim and Nguyen.
+    The value, sign, and any narrow window for the least violation remain undetermined here.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N37, 11M26]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents working under the author's direction with the Lean 4.36.0 toolchain
+        and Mathlib v4.36.0.
+      notes: >-
+        The agents formalised the analytic arguments and wrote the certificate and its checker.
+        The author directed the work and takes responsibility for the statements, proofs and
+        their description. Lean checks the Taylor-model cells for the first 500 positive
+        critical-line zeros with decide +kernel. The proofs depend only on propext,
+        Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Independent AI code reviewers"
+  notes: >-
+    Independent reviews traced the analytic proofs and the certificate soundness lemmas,
+    checked the statements and their axiom reports, recomputed numerical checks at high
+    precision, and surveyed public prior work. The search covered the sources listed here
+    with incomplete coverage of forks, unindexed work, and other proof assistants.
+
+sources:
+  - title: "On two conjectures in the theory of numbers"
+    type: paper
+    relationship: background
+    authors: ["A. E. Ingham"]
+    note: "American Journal of Mathematics 64 (1942), 313–319. Source of the Fejér argument."
+  - title: "Disproof of the Mertens conjecture"
+    type: paper
+    relationship: background
+    authors: ["A. M. Odlyzko", "H. J. J. te Riele"]
+    url: "https://doi.org/10.1515/crll.1985.357.138"
+    note: "The 1985 disproof. The signed formalisation follows its use of Ingham's method."
+  - title: "An effective disproof of the Mertens conjecture"
+    type: paper
+    relationship: background
+    authors: ["J. Pintz"]
+    url: "https://www.numdam.org/item/AST_1987__147-148__325_0.pdf"
+    note: "The 1987 effective bound exp(3.21 × 10^64), Theorem 2, credited there to Odlyzko, Pintz and te Riele."
+  - title: "On Counterexamples to the Mertens Conjecture"
+    type: paper
+    relationship: background
+    authors: ["Seungki Kim", "Phong Q. Nguyen"]
+    url: "https://arxiv.org/abs/2502.21021"
+    note: "Gives the stronger published bound exp(1.96 × 10^19)."
+  - title: "Computations of the Mertens function and improved bounds on the Mertens conjecture"
+    type: paper
+    relationship: background
+    authors: ["G. Hurst"]
+    url: "https://arxiv.org/abs/1610.08551"
+    note: "Theorem 1.1 gives stronger oscillation constants on both sides."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies the Möbius function, zeta function and foundational analysis."
+  - title: "Formal Papers"
+    type: repository
+    relationship: background
+    url: "https://github.com/google-deepmind/formal-papers/blob/7308d778fb017668cbed66cd6ebb2cd693f6d181/PaperLib/NumberTheory/ArithmeticFunction/Mertens/EffectiveDisproof.lean"
+    note: "An axiom-backed derivation of the disproof and stronger signed bounds."
+  - title: "Mercuri and Mehta's kernel-checked zeta-zero computations"
+    type: repository
+    relationship: background
+    url: "https://github.com/smmercuri/zeta"
+    note: "The public source proves the Riemann hypothesis for |Im s| < 10011 and simplicity of the zeros with 0 < Im s < 10011; the authors report larger heights."
+  - title: "Public conditional Lean bound on a Mertens violation"
+    type: repository
+    relationship: background
+    url: "https://github.com/bzyzz/mertens_bound"
+    note: "The Lean theorem takes analytic and numerical bounds as explicit premises."
+  - title: "Formal Conjectures pull request #9716"
+    type: repository
+    relationship: background
+    url: "https://github.com/google-deepmind/formal-conjectures/pull/9716"
+    note: "The signed statement contains sorry, and the disproof uses it."
+  - title: "Formal Conjectures pull request #8202"
+    type: repository
+    relationship: background
+    url: "https://github.com/google-deepmind/formal-conjectures/pull/8202"
+    note: "States integer versions with sorry."
+  - title: "The first counterexample to the Mertens conjecture is below exp(3.485·10^18)"
+    type: paper
+    relationship: background
+    authors: ["L. H. Gallego"]
+    url: "https://doi.org/10.5281/zenodo.23700212"
+    note: "Preprint related to the conditional Lean bound; claims an unconditional bound with external Arb computations."
+  - title: "Certifying the Riemann hypothesis up to 10^8 in Lean"
+    type: paper
+    relationship: background
+    authors: ["S. Mercuri", "B. Mehta"]
+    url: "https://doi.org/10.5281/zenodo.24505502"
+    note: "The authors' report of kernel-checked zeta-zero computations at larger heights."
+  - title: "Bounds on the Mertens function up to 10^12, checked in Rocq"
+    type: repository
+    relationship: background
+    authors: ["H. Helfgott"]
+    url: "https://doi.org/10.5281/zenodo.24825652"
+    note: "Reports kernel-checked |M(x)| <= 0.571 sqrt(x) for 33 <= x <= 10^12 in Rocq; read from its description only."
+  - title: "Mathlib pull request #46028 (closed)"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/pull/46028"
+    note: "Contains a Landau theorem for Laplace transforms."
+  - title: "Mathlib pull request #46101 (closed)"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/pull/46101"
+    note: "Formalises that the Mertens bound M(x) = O(x^(1/2+eps)) implies the Riemann hypothesis."
+  - title: "Certified bounds for the Mertens function"
+    type: paper
+    relationship: background
+    authors: ["B. Weisz"]
+    url: "https://doi.org/10.5281/zenodo.23651459"
+    note: "Reports larger oscillation constants verified with external software outside a proof assistant; not examined."

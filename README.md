@@ -7,6 +7,7 @@ proved, what is not, and what is known elsewhere.
 
 | Project | Result | Status |
 |---|---|---|
+| [mertens-disproof](mertens-disproof/) | We proved in Lean 4, using a kernel-checked numerical certificate, that $M(x)>1.09\sqrt{x}$ and $M(x)<-1.09\sqrt{x}$ each occur for arbitrarily large $x$, formalizing Odlyzko and te Riele’s disproof of the Mertens conjecture. | Lean 4 verifies, on its three standard axioms, that the least positive integer n with M(n)² > n is at most exp(10^238), an explicit upper bound far weaker than the published bound exp(1.96 × 10^19) of Kim and Nguyen. The value, sign, and any narrow window remain undetermined here. This project uses the two comparator configurations listed in its README. |
 | [opinion-grid](opinion-grid/) | The discrete Deffuant–Weisbuch opinion chain on a finite grid, `p(t+1) = p(t)·B(p(t), ε)` with the transition matrix of J. Lorenz (arXiv:0806.1587), converges to a fixed point from every initial distribution, for every number of classes and every whole-number bound of confidence. | Proves a conjecture stated by Lorenz in 2007 and 2008. Convergence also follows by a short telescoping argument from the pairwise decrement of `Σ 2^k p_k` in Lorenz's proof of Theorem 3.4.2 of his 2007 dissertation and of Theorem 4 of his 2008 paper; the proof here uses the second moment instead and gives explicit `ℓ¹` bounds. No earlier explicit proof of the convergence was located; the search and its limits are described in the project. |
 | [selkov-runaway](selkov-runaway/) | The five-variable Selkov model of glycolysis has solutions whose substrate concentration grows without bound, whenever the rate constants and the total enzyme are positive, the cooperativity `γ` is a whole number at least 2, and `k₁v₁ < k₋₃(k₋₁ + k₂)`. | A conditional affirmative answer, under the sufficient condition stated, to a question stated as open by Brechmann and Rendall (J. Math. Biol. 82 (2021)), who proved unbounded solutions for the two-variable reductions. No earlier proof of these five-variable results was located; the search and its limits are described in the project. |
 
@@ -16,7 +17,7 @@ Requires [elan](https://github.com/leanprover/elan). Each project pins its own t
 Mathlib version.
 
 ```sh
-cd opinion-grid         # or selkov-runaway
+cd opinion-grid         # or selkov-runaway, or mertens-disproof
 lake exe cache get      # download prebuilt Mathlib; avoids compiling it
 lake build
 python3 ../check_axioms.py .
@@ -40,7 +41,10 @@ and has the kernel check the proofs again:
 lake comparator --config comparator.json
 ```
 
-It needs `bwrap`. Each project has one configuration.
+It needs `bwrap`. `opinion-grid` and `selkov-runaway` each have this one configuration;
+`mertens-disproof` has two, `comparator-disproof.json` and `comparator-located-bound.json`.
+That project also takes far longer to build and check (about 44 minutes for `lake build` on
+64 logical CPUs); its README gives the details.
 
 ## How this was made
 

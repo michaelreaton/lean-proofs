@@ -1,0 +1,20 @@
+module
+
+import Solution
+
+#print axioms MertensDisproof.Statement.mertensConjecture_false
+#print axioms MertensDisproof.Statement.mertens_large
+#print axioms MertensDisproof.Statement.mertens_frequently_gt_109
+#print axioms MertensDisproof.Statement.mertens_frequently_lt_109
+#print axioms MertensDisproof.Statement.odlyzko_te_riele
+#print axioms MertensDisproof.Statement.mertens_counterexample_below
+#print axioms MertensDisproof.Statement.mertens_nat_counterexample_below
+#print axioms MertensDisproof.Statement.least_mertens_violation_below
+#print axioms MertensDisproof.mertensConjecture_false
+#print axioms MertensDisproof.mertens_large
+#print axioms MertensDisproof.mertens_frequently_gt_109
+#print axioms MertensDisproof.mertens_frequently_lt_109
+#print axioms MertensDisproof.odlyzko_te_riele
+#print axioms MertensDisproof.MertensLocated.mertens_counterexample_below
+#print axioms MertensDisproof.MertensLocated.mertens_nat_counterexample_below
+#print axioms MertensDisproof.MertensLocated.least_mertens_violation_below

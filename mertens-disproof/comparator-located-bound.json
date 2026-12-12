@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MertensDisproof.Statement.mertens_counterexample_below",
+    "MertensDisproof.Statement.mertens_nat_counterexample_below",
+    "MertensDisproof.Statement.least_mertens_violation_below"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
