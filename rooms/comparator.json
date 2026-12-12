@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UnilluminableRooms.Statement.isLeast_geomSideCountsSources",
+    "UnilluminableRooms.Statement.geom_isLeast",
+    "UnilluminableRooms.Assembly.Statement.treeClassification",
+    "UnilluminableRooms.Assembly.Statement.graphNecessity",
+    "UnilluminableRooms.Assembly.Statement.squareFreeOccurs",
+    "UnilluminableRooms.Assembly.Statement.ladderDoesNotOccur"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+import Solution
+
+#print axioms UnilluminableRooms.Statement.isLeast_geomSideCountsSources
+#print axioms UnilluminableRooms.Statement.geom_isLeast
+#print axioms UnilluminableRooms.Assembly.Statement.treeClassification
+#print axioms UnilluminableRooms.Assembly.Statement.graphNecessity
+#print axioms UnilluminableRooms.Assembly.Statement.squareFreeOccurs
+#print axioms UnilluminableRooms.Assembly.Statement.ladderDoesNotOccur
+#print axioms UnilluminableRooms.isLeast_geomSideCountsSources
+#print axioms UnilluminableRooms.geom_isLeast
+#print axioms UnilluminableRooms.Assembly.treeClassification
+#print axioms UnilluminableRooms.Assembly.graphNecessity
+#print axioms UnilluminableRooms.Assembly.squareFreeOccurs
+#print axioms UnilluminableRooms.Assembly.ladderDoesNotOccur

@@ -1,0 +1,63 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Side counts and assembly graphs on the de Winter-Tokarsky tiling"
+  description: >-
+    Lean 4 answers to question 2 and the side-count part of question 3 of de Winter and Tokarsky
+    (arXiv:2611.13226v1, section 10) on their triangular tiling T: without posts, the least number
+    of sides of a hole-free lattice room with exactly n >= 1 sources is 12n; with no bound on the
+    number of posts and at least two sources it is 10. Both are stated for polygons and lattice
+    points in R^2. In the combinatorial tile model, every assembly graph is a connected induced
+    subgraph of the square grid, every finite connected induced grid graph without a unit square
+    is realizable, and the 2 x 3 grid is not, which classifies the finite trees that are assembly
+    graphs; graphs containing unit squares remain only partially classified. No assertion about
+    the path of a light ray is formalised.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [52C20, 05C10, 52B05]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents found the arguments and constructions and wrote the Lean proofs; search tables
+        were generated outside Lean and are certified in the kernel, so nothing about them is
+        trusted. The author directed the work and takes responsibility for the statements, the
+        proofs and their description. The finite searches are decided in the kernel with
+        decide +kernel. Every proof is checked by the Lean kernel and depends only on propext,
+        Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    Separate reviews of the ten-sided minimum, the geometric bridges, the 12n theorem and the
+    assembly theorems re-printed the axioms, restated the headlines with the definitions
+    expanded, compared every clause with the definitions of de Winter and Tokarsky, ran an
+    independent census of small rooms, rechecked the certificates, and surveyed public prior work.
+    No human mathematician has reviewed the work.
+
+sources:
+  - title: "Unilluminable rooms: minimal examples, classifications and exceptions"
+    type: paper
+    relationship: background
+    authors: ["J. C. F. de Winter", "G. W. Tokarsky"]
+    url: "https://arxiv.org/abs/2611.13226v1"
+    note: "arXiv:2611.13226v1 (2026). Of the questions in Section 10, question 2 and the side-count part of question 3 are answered here, with partial results on which assembly graphs occur; the pinwheel (Theorem 3.1) and the straight snakes (Proposition 6.4, Appendix B.1) attain 12n, and the minima for one, two and three sources are their Theorems 3.1, 5.1 and 6.5."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies convex hulls, segments, the topology of the plane and simple graphs."
