@@ -3,6 +3,8 @@
 Machine-checked proofs (Lean 4, Mathlib) that the five-variable mass-action model of Sel'kov for
 glycolytic oscillations has solutions in which the substrate grows without bound.
 
+A four-page paper on these results is in [paper/selkov-runaway.pdf](paper/selkov-runaway.pdf).
+
 ## The problem
 
 Sel'kov's reaction network has five concentrations: substrate `s₁`, product `s₂`, and an enzyme
