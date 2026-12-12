@@ -1,0 +1,10 @@
+import Solution
+
+#print axioms EuclideanRamsey.ErdosQuadraticCoverThreeQuarters.Statement.nonArrow
+#print axioms EuclideanRamsey.ErdosQuadraticCoverThreeQuarters.Statement.avoids
+#print axioms EuclideanRamsey.ErdosQuadraticCover.Statement.colour_true_iff
+#print axioms EuclideanRamsey.ErdosQuadraticCover.Statement.quadratic_hits
+#print axioms EuclideanRamsey.ErdosQuadraticCoverThreeQuarters.nonArrow
+#print axioms EuclideanRamsey.ErdosQuadraticCoverThreeQuarters.avoids
+#print axioms EuclideanRamsey.ErdosQuadraticCover.colour_true_iff
+#print axioms EuclideanRamsey.ErdosQuadraticCover.quadratic_hits

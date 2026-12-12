@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EuclideanRamsey.ErdosQuadraticCoverThreeQuarters.Statement.nonArrow",
+    "EuclideanRamsey.ErdosQuadraticCoverThreeQuarters.Statement.avoids",
+    "EuclideanRamsey.ErdosQuadraticCover.Statement.colour_true_iff",
+    "EuclideanRamsey.ErdosQuadraticCover.Statement.quadratic_hits"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
