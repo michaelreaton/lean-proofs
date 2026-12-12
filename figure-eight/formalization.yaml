@@ -1,0 +1,96 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "A Newtonian choreography near the figure eight"
+  description: >-
+    A kernel-checked Lean 4.36.0 proof establishes the existence of a collision-free planar
+    Newtonian choreography of three unit masses with G = 1 and period 2*pi, whose common curve
+    stays uniformly within 10^-7 of an explicit Fourier polynomial approximating the classical
+    Moore-Chenciner-Montgomery figure eight. Formalisation of known mathematics; no new mathematics
+    is claimed. The theorem does not identify the solution with the classical orbit, and states no
+    least period, symmetry, exact shape, uniqueness or stability.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.CA]
+  msc2020: [70F07, 37C27, 65G20]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents wrote the Lean proofs and computed the approximate solution and preconditioner
+        in floating point outside Lean; those numbers enter Lean as integer literals and nothing
+        about them is trusted. The author directed the work and takes responsibility for the
+        statements, the proofs and their description. The finite inequalities are decided in the
+        kernel with decide +kernel. Every proof is checked by the Lean kernel and depends only on
+        propext, Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    The review re-printed the axioms, elaborated an independently expanded statement with three
+    explicit phases and two-term forces, scanned every module for proof escapes, audited the
+    analytic reduction and the certificate checks, recomputed the polynomial against the published
+    initial data of Chenciner and Montgomery, and surveyed public prior work. No human
+    mathematician has reviewed the work.
+
+sources:
+  - title: "Braids in classical dynamics"
+    type: paper
+    relationship: background
+    authors: ["C. Moore"]
+    url: "https://doi.org/10.1103/PhysRevLett.70.3675"
+    note: "Phys. Rev. Lett. 70 (1993), 3675-3679. Numerical discovery of the figure eight."
+  - title: "A remarkable periodic solution of the three-body problem in the case of equal masses"
+    type: paper
+    relationship: background
+    authors: ["A. Chenciner", "R. Montgomery"]
+    url: "https://arxiv.org/abs/math/0011268"
+    note: "Ann. of Math. (2) 152 (2000), 881-901. Existence proof; Figure 1 gives the initial data compared numerically here."
+  - title: "The existence of simple choreographies for the N-body problem - a computer-assisted proof"
+    type: paper
+    relationship: background
+    authors: ["T. Kapela", "P. Zgliczyński"]
+    url: "https://doi.org/10.1088/0951-7715/16/6/302"
+    note: "Nonlinearity 16 (2003), 1899-1918. Computer-assisted proof with local uniqueness and convexity of each lobe."
+  - title: "Lagrange equilateral solution as a NewtonianSystem"
+    type: repository
+    relationship: background
+    authors: ["Q. Ma"]
+    url: "https://github.com/leanprover-community/physlib/pull/2080"
+    note: "Physlib pull request #2080, merged 13 November 2026. Earlier Lean formalisation of a periodic collision-free three-body solution."
+  - title: "Computer-Assisted Arb Certification of 34 Planar Three-Body Periodic Orbits, Exact Broken-Geodesic Morse Indices, and Conditional KAM Twist Diagnostics"
+    type: dataset
+    relationship: background
+    authors: ["Sonny"]
+    url: "https://doi.org/10.5281/zenodo.24593127"
+    note: "v1.0.0, Zenodo, 27 November 2026. Validated integration in Arb, with algebraic and rational steps checked in Lean."
+  - title: "Dual-Coordinate Validated C^3 KAM Certification of Nine Planar Three-Body Periodic Orbits and 768-Bit Closure of the 35-Orbit Catalogue"
+    type: dataset
+    relationship: background
+    authors: ["Sonny"]
+    url: "https://doi.org/10.5281/zenodo.24634224"
+    note: "v1.0.0, Zenodo, 28 November 2026."
+  - title: "A Lean 4 Framework for the Radii Polynomial Method"
+    type: paper
+    relationship: background
+    authors: ["F. Wang", "K. Mischaikow", "M. Gameiro"]
+    url: "https://arxiv.org/abs/2610.02335v3"
+    note: "A general Lean framework for the method of validated numerics used here."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies l^1(Z), the complex exponential, derivatives and the analysis used."
