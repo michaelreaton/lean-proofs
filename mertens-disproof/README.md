@@ -162,7 +162,8 @@ welcome.
 
 Author: Michael R. Eaton.
 
-Licence: Apache License 2.0, see [LICENSE](../LICENSE) at the root of the repository.
+Licence: Apache License 2.0, see [LICENSE](../LICENSE) at the root of the repository. The paper in
+`paper/` is released under CC BY 4.0.
 
 To cite this work, use [CITATION.cff](../CITATION.cff). Provenance, sources and the role of AI
 systems are recorded in [formalization.yaml](formalization.yaml).

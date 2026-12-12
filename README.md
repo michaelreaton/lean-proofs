@@ -56,7 +56,8 @@ how they are described here. Corrections are welcome.
 
 Author: Michael R. Eaton.
 
-Licence: Apache License 2.0, see [LICENSE](LICENSE).
+Licence: Apache License 2.0, see [LICENSE](LICENSE). The papers in the `paper/` directories are
+released under CC BY 4.0.
 
 To cite this work, use [CITATION.cff](CITATION.cff). Each project records its provenance, sources
 and the role of AI systems in its own `formalization.yaml`.

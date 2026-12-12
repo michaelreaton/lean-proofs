@@ -6,6 +6,8 @@ point from every initial distribution. The proof bounds the total distance trave
 second moment; it is closely related to a calculation Lorenz already made, from which convergence
 also follows by a short argument (see "What is known elsewhere" below).
 
+A four-page paper on this proof is in [paper/opinion-grid.pdf](paper/opinion-grid.pdf).
+
 ## The problem
 
 A large population is spread over `n` opinion classes `1, …, n`; `p_k` is the fraction holding
@@ -218,7 +220,8 @@ how they are described here. Corrections are welcome.
 
 Author: Michael R. Eaton.
 
-Licence: Apache License 2.0, see [LICENSE](../LICENSE) at the root of the repository.
+Licence: Apache License 2.0, see [LICENSE](../LICENSE) at the root of the repository. The paper in
+`paper/` is released under CC BY 4.0.
 
 To cite this work, use [CITATION.cff](../CITATION.cff). Provenance, sources and the role of AI
 systems are recorded in [formalization.yaml](formalization.yaml).
