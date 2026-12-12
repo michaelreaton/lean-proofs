@@ -7,9 +7,14 @@ proved, what is not, and what is known elsewhere.
 
 | Project | Result | Status |
 |---|---|---|
+| [feigenbaum](feigenbaum/) | We formalised in Lean 4 the existence and hyperbolicity of Lanford’s Feigenbaum period-doubling fixed point on the normalised weighted Taylor-coefficient Banach space, with rigorous enclosures for α and δ and an explicit stable power bound with rate 4/25, and the invariant splitting with the spectrum outside the closed radius-4/25 disc, which consists of exactly α² and δ. | A coefficient-space version of Lanford’s known result (1982); no new mathematics is claimed. Uniqueness, analyticity on the full disc, the negative Schwarzian, the supremum-norm spectrum and Lanford’s Theorems 4 and 5 are outside the result. No earlier proof-assistant formalisation of this exact result was found in the sources checked. |
+| [figure-eight](figure-eight/) | A kernel-checked Lean 4.36.0 proof establishes the existence of a collision-free planar Newtonian choreography of three unit masses with G = 1 and period 2π, whose common curve stays uniformly within 10⁻⁷ of an explicit Fourier polynomial approximating the classical Moore–Chenciner–Montgomery figure eight. | Known mathematics (Moore; Chenciner and Montgomery; Kapela and Zgliczyński); no new mathematics is claimed. The theorem does not identify the solution with the classical orbit and states no least period, symmetry, uniqueness or stability. Earlier Lean work by others covers Lagrange’s equilateral orbit. |
 | [mertens-disproof](mertens-disproof/) | We proved in Lean 4, using a kernel-checked numerical certificate, that $M(x)>1.09\sqrt{x}$ and $M(x)<-1.09\sqrt{x}$ each occur for arbitrarily large $x$, formalizing Odlyzko and te Riele’s disproof of the Mertens conjecture. | Lean 4 verifies, on its three standard axioms, that the least positive integer n with M(n)² > n is at most exp(10^238), an explicit upper bound far weaker than the published bound exp(1.96 × 10^19) of Kim and Nguyen. The value, sign, and any narrow window remain undetermined here. This project uses the two comparator configurations listed in its README. |
 | [opinion-grid](opinion-grid/) | The discrete Deffuant–Weisbuch opinion chain on a finite grid, `p(t+1) = p(t)·B(p(t), ε)` with the transition matrix of J. Lorenz (arXiv:0806.1587), converges to a fixed point from every initial distribution, for every number of classes and every whole-number bound of confidence. | Proves a conjecture stated by Lorenz in 2007 and 2008. Convergence also follows by a short telescoping argument from the pairwise decrement of `Σ 2^k p_k` in Lorenz's proof of Theorem 3.4.2 of his 2007 dissertation and of Theorem 4 of his 2008 paper; the proof here uses the second moment instead and gives explicit `ℓ¹` bounds. No earlier explicit proof of the convergence was located; the search and its limits are described in the project. |
+| [ramsey](ramsey/) | The colouring of ℝⁿ that is red exactly when ⌊14‖x‖²⌋ mod 65 lies in {0, …, 13} contains no red unit 3-term progression and no blue 21-term progression of spacing √3/2, which settles the case α² = 3/4 left open in Leung–Yip, arXiv:2611.12360v1. | The colouring lies in the spherical colourings of Currier, Moore and Yip, with both conditions of Leung and Yip holding with equality. No other treatment of the four exceptions was found; the search and its limits are described in the project. |
+| [rooms](rooms/) | For every n ≥ 1, the least number of sides of a hole-free lattice room on the de Winter–Tokarsky tiling with exactly n sources is 12n; with no bound on the number of posts and at least two sources it is 10; and in the combinatorial tile model the finite trees that are graphs of assemblies are exactly the induced subgraphs of the square grid. | Answers question 2 and the side-count part of question 3 of de Winter and Tokarsky (arXiv:2611.13226v1, §10); graphs containing unit squares remain only partially classified, and no assertion about light rays is formalised. No earlier answer was found; the search and its limits are described in the project. |
 | [selkov-runaway](selkov-runaway/) | The five-variable Selkov model of glycolysis has solutions whose substrate concentration grows without bound, whenever the rate constants and the total enzyme are positive, the cooperativity `γ` is a whole number at least 2, and `k₁v₁ < k₋₃(k₋₁ + k₂)`. | A conditional affirmative answer, under the sufficient condition stated, to a question stated as open by Brechmann and Rendall (J. Math. Biol. 82 (2021)), who proved unbounded solutions for the two-variable reductions. No earlier proof of these five-variable results was located; the search and its limits are described in the project. |
+| [sixcell](sixcell/) | Among 120-point subsets of the unit sphere in ℝ⁴, the vertices of the regular 600-cell minimise the energy of every completely monotonic potential of squared distance, and for strictly completely monotonic potentials they are the unique minimiser up to orthogonal transformations. | The 600-cell case of the universal optimality theorem of Cohn and Kumar (2007); a formalisation of known mathematics, and no new mathematics is claimed. |
 
 ## Checking a project
 
@@ -17,7 +22,7 @@ Requires [elan](https://github.com/leanprover/elan). Each project pins its own t
 Mathlib version.
 
 ```sh
-cd opinion-grid         # or selkov-runaway, or mertens-disproof
+cd opinion-grid         # or the directory of any other project
 lake exe cache get      # download prebuilt Mathlib; avoids compiling it
 lake build
 python3 ../check_axioms.py .
@@ -41,10 +46,12 @@ and has the kernel check the proofs again:
 lake comparator --config comparator.json
 ```
 
-It needs `bwrap`. `opinion-grid` and `selkov-runaway` each have this one configuration;
+It needs `bwrap`. Every project except `mertens-disproof` has this one configuration;
 `mertens-disproof` has two, `comparator-disproof.json` and `comparator-located-bound.json`.
 That project also takes far longer to build and check (about 44 minutes for `lake build` on
-64 logical CPUs); its README gives the details.
+64 logical CPUs); its README gives the details. `figure-eight` needs a machine with a lot of
+memory: the recorded run of its build and checks peaked at about 102 GiB, and a run under a
+64 GiB limit ran out of memory during the build; its README gives the details.
 
 ## How this was made
 

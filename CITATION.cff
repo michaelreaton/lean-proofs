@@ -18,6 +18,20 @@ keywords:
   - Mertens conjecture
   - Mertens function
   - Riemann zeta function
+  - 600-cell
+  - universal optimality
+  - spherical codes
+  - Euclidean Ramsey theory
+  - arithmetic progressions
+  - three-body problem
+  - figure-eight choreography
+  - validated numerics
+  - Feigenbaum constants
+  - period doubling
+  - renormalisation
+  - unilluminable rooms
+  - triangular tiling
+  - assembly graphs
 abstract: >-
   Machine-checked proofs (Lean 4, Mathlib), one project per result. (1) The five-variable
   Selkov model of glycolysis, with positive rate constants, positive total enzyme and whole
@@ -34,3 +48,22 @@ abstract: >-
   least positive integer n with M(n)^2 > n, from a certificate that the Lean kernel checks for
   the first 500 positive critical-line zeros of the zeta function. Known mathematics; the published bound of Kim and
   Nguyen (arXiv:2502.21021) is far smaller.
+  (4) Among 120-point subsets of the unit sphere in R^4, the vertices of the regular 600-cell
+  minimise the energy of every completely monotonic potential of squared distance, uniquely up to
+  orthogonal maps for strictly completely monotonic ones: the 600-cell case of the universal
+  optimality theorem of Cohn and Kumar (2007), known mathematics.
+  (5) The colouring of R^n that is red exactly when floor(14|x|^2) mod 65 lies in {0, ..., 13}
+  has no red unit 3-term progression and no blue 21-term progression of spacing sqrt(3)/2, which
+  settles the case alpha^2 = 3/4 left open by Leung and Yip (arXiv:2611.12360v1).
+  (6) There is a collision-free planar Newtonian choreography of three unit masses with G = 1
+  and period 2 pi whose common curve stays within 10^-7 of an explicit Fourier polynomial
+  approximating the Moore-Chenciner-Montgomery figure eight; known mathematics, and the solution is
+  not identified with the classical orbit.
+  (7) A coefficient-space version of Lanford's existence and hyperbolicity result (1982) for the
+  Feigenbaum period-doubling fixed point, with enclosures for alpha and delta, a stable power
+  bound with rate 4/25, and the spectrum outside radius 4/25, which is exactly alpha^2 and delta;
+  known mathematics.
+  (8) On the triangular tiling of de Winter and Tokarsky (arXiv:2611.13226v1), the least number
+  of sides of a hole-free lattice room with exactly n >= 1 sources is 12n, and with unbounded
+  posts and at least two sources it is 10; in their combinatorial tile model the finite trees that
+  are graphs of assemblies are exactly the induced subgraphs of the square grid.
