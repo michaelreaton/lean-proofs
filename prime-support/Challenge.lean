@@ -2,6 +2,12 @@ import Mathlib.RingTheory.ZMod.UnitsCyclic
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Tactic
 
 /-!
 # Residues of numbers built from the prime factors of the modulus: statements
@@ -23,6 +29,18 @@ bnb9001's proof for A396324 and C. Dexter's note.  See Left to Solve, `open-math
 requests 36977, 41034, 81284 and 82384.  Dexter's *A residue class for every powerful integer
 greater than four* (co-dex.io, 2026) gives the criterion for multiples of the radical with unit
 quotient.
+
+For a subgroup `H` of the units modulo `d`, `Mem H x` says that the class of `x` lies in `H`, and
+`DivisorClosed H` says that every prime divisor of every least positive representative of `H`
+lies in `H`; `squares23` lists the least positive representatives of the nonzero squares modulo
+23.  `Reach d` is the least set containing `2` and `3` that is closed under multiplication modulo
+`d` and under passing from a positive member to its prime divisors.  `PrimeTests S` asks for
+`StableAt S p` at each `p ∈ S` only.  Specializing `twoThree` to the subgroup of squares yields,
+by a paper argument, the classical square-root bound on the least quadratic nonresidue attributed
+to Nagell by Moser, with odd-prime exceptions 3, 7 and 23.  C. J. Beisel's OEIS A351899 and
+C. Dexter's note *A subgroup containment for prime nondivisors of a modulus* (co-dex.io, 2026)
+treat the related case of a subgroup with two prime generators and a restriction on all least
+representatives.
 
 This file contains the definitions and the statements; the proofs are in `Solution`.
 -/
@@ -180,6 +198,79 @@ def ShortPrimeStep : Prop :=
       0 < c ∧ c < p ∧ a*b*c % (2*p) = ℓ) ∧
   ¬ ∃ p a b : ℕ, p.Prime ∧ p < 7 ∧ a < p ∧ b < p ∧ a*b % (2*p) = 7
 
+-- The next declarations come from another library file; start Lean's cache of abstracted
+-- proofs afresh, as it is in that file, so they elaborate to the same constants.
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
+/-- The residue class of the natural number `x` lies in the subgroup `H` of the units modulo `d`. -/
+def Mem {d : ℕ} (H : Subgroup (ZMod d)ˣ) (x : ℕ) : Prop :=
+  ∃ u ∈ H, ((u : (ZMod d)ˣ) : ZMod d) = (x : ZMod d)
+
+/-- Every prime divisor of every least positive residue of `H` is again in `H`. -/
+def DivisorClosed {d : ℕ} (H : Subgroup (ZMod d)ˣ) : Prop :=
+  ∀ x p : ℕ, 0 < x → x < d → Mem H x → p.Prime → p ∣ x → Mem H p
+
+/-- The least positive residues of the nonzero squares modulo 23. -/
+def squares23 : Finset ℕ := {1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18}
+
+/-- A divisor-closed subgroup containing the class of -1 is the whole group. -/
+def MinusOne : Prop :=
+  ∀ d : ℕ, d.Prime → ∀ H : Subgroup (ZMod d)ˣ, DivisorClosed H → Mem H (d - 1) → H = ⊤
+
+/-- A divisor-closed subgroup containing the classes of 2 and 3 is the whole group, except
+modulo 23, where it may also be the group of squares. -/
+def TwoThree : Prop :=
+  ∀ d : ℕ, d.Prime → ∀ H : Subgroup (ZMod d)ˣ, DivisorClosed H → Mem H 2 → Mem H 3 →
+    H = ⊤ ∨ (d = 23 ∧ ∀ x : ℕ, Mem H x ↔ x % 23 ∈ squares23)
+
+/-- The exception is real: modulo 23 there is a proper divisor-closed subgroup containing
+2 and 3, and `squares23` is the set of nonzero squares. -/
+def Exception23 : Prop :=
+  (∃ H : Subgroup (ZMod 23)ˣ, DivisorClosed H ∧ Mem H 2 ∧ Mem H 3 ∧ H ≠ ⊤) ∧
+  ∀ x : ℕ, x < 23 → (x ∈ squares23 ↔ x ≠ 0 ∧ ∃ y : ℕ, y < 23 ∧ y * y % 23 = x)
+
+/-- Residues obtained from 2 and 3 by multiplying two obtained residues modulo `d` and by
+passing from an obtained positive residue to one of its prime divisors. -/
+inductive Reach (d : ℕ) : ℕ → Prop
+  | two : Reach d 2
+  | three : Reach d 3
+  | mul {a b : ℕ} : Reach d a → Reach d b → Reach d (a * b % d)
+  | factor {x p : ℕ} : Reach d x → 0 < x → p.Prime → p ∣ x → Reach d p
+
+/-- Modulo a prime `d ≥ 5`, every nonzero residue is reached from 2 and 3 exactly when
+`d ≠ 23`; modulo 23 exactly the nonzero squares are reached. -/
+def ReachAll : Prop :=
+  (∀ d : ℕ, d.Prime → 5 ≤ d → ((∀ x : ℕ, 0 < x → x < d → Reach d x) ↔ d ≠ 23)) ∧
+  ∀ x : ℕ, Reach 23 x ↔ x ∈ squares23
+
+/-- An arbitrary set of natural numbers containing 2 and 3 whose supported positive integers
+are closed under nonzero least remainders modulo a prime d ≥ 5 contains every prime below d, or
+d = 23 and the primes in the set below 23 are exactly 2, 3 and 13. The set {2, 3, 13} is stable
+at 23. -/
+def SingleModulus : Prop :=
+  (∀ (S : Set ℕ) (d : ℕ), d.Prime → 5 ≤ d → 2 ∈ S → 3 ∈ S → PrimeSupport.StableAt S d →
+    (∀ p : ℕ, p.Prime → p < d → p ∈ S) ∨
+    (d = 23 ∧ ∀ p : ℕ, p.Prime → p < 23 → (p ∈ S ↔ p = 2 ∨ p = 3 ∨ p = 13))) ∧
+  PrimeSupport.StableAt {2, 3, 13} 23
+
+-- The next declarations come from another library file; start Lean's cache of abstracted
+-- proofs afresh, as it is in that file, so they elaborate to the same constants.
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
+open PrimeSupport in
+/-- Stability at every member of S. No conditions are imposed at other moduli. -/
+def PrimeTests (S : Set ℕ) : Prop :=
+  ∀ p ∈ S, StableAt S p
+
+open PrimeSupport in
+/-- A set of primes passes the prime tests exactly when it has at most one element, is a
+repunit pair, or contains with each of its primes every smaller prime. -/
+def PrimeTestsClassification : Prop :=
+  ∀ S : Set ℕ, (∀ p ∈ S, Nat.Prime p) →
+    (PrimeTests S ↔ S.Subsingleton ∨
+      (∃ p q : ℕ, p < q ∧ S = {p, q} ∧ Repunit p q) ∨
+      (∀ p ∈ S, ∀ q : ℕ, q.Prime → q < p → q ∈ S))
+
 end PrimeSupport
 
 namespace PrimeSupport.Statement
@@ -291,6 +382,59 @@ variable {S T : Set ℕ} {p q x d : ℕ} in
 positive integers below `p`, for some prime `p < ℓ`; and `7` is not the remainder modulo
 `2p` of a product of two nonnegative integers below `p` for any prime `p < 7`. -/
 theorem shortPrimeStep : ShortPrimeStep := by
+  sorry
+
+-- The next declarations come from another library file; start Lean's cache of abstracted
+-- proofs afresh, as it is in that file, so they elaborate to the same constants.
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
+/-- **Minus one.**  For a prime `d`, if a subgroup of the units modulo `d` contains the prime
+divisors of each of its least positive representatives and also contains `−1`, it is the
+whole unit group.  This follows by considering the least positive representative outside
+the subgroup, in the spirit of the classical least-quadratic-nonresidue argument. -/
+theorem minusOne : MinusOne := by
+  sorry
+
+/-- **Two and three.**  A divisor-closed subgroup of the units modulo a prime `d` containing
+the classes of `2` and `3` is the full unit group, apart from the proper subgroup of
+nonzero squares at `d = 23`, whose least representatives are 1, 2, 3, 4, 6, 8, 9, 12, 13,
+16 and 18. -/
+theorem twoThree : TwoThree := by
+  sorry
+
+/-- **The exception at 23.**  Modulo 23 there is a proper divisor-closed subgroup containing
+the classes of `2` and `3`, and the least representatives of the nonzero squares are
+1, 2, 3, 4, 6, 8, 9, 12, 13, 16 and 18. -/
+theorem exception23 : Exception23 := by
+  sorry
+
+/-- **Generation from 2 and 3.**  For a prime `d ≥ 5`, starting from `2` and `3`, repeatedly
+multiplying modulo `d` and adjoining the prime divisors of reached positive residues
+produces every nonzero residue if `d ≠ 23`, and exactly the nonzero squares if `d = 23`.
+This is the generation version of `twoThree`. -/
+theorem reachAll : ReachAll := by
+  sorry
+
+open PrimeSupport in
+/-- **One prime modulus.**  In the least-remainder setting of M. De Vlieger's OEIS A381801,
+suppose an arbitrary set `S` contains `2` and `3` and every nonzero remainder of a positive
+integer supported on `S` modulo a prime `d ≥ 5` is again supported on `S`.  Then every
+prime below `d` belongs to `S`, or `d = 23` and the primes below `d` in `S` are exactly
+`2`, `3` and `13`.  The set `{2, 3, 13}` realizes the exception.  This is the
+supported-remainder corollary of the arithmetic core of `twoThree`. -/
+theorem singleModulus : SingleModulus := by
+  sorry
+
+-- The next declarations come from another library file; start Lean's cache of abstracted
+-- proofs afresh, as it is in that file, so they elaborate to the same constants.
+run_cmd Lean.modifyEnv fun env => Lean.Meta.auxLemmasExt.setState env {}
+
+open PrimeSupport in
+variable {S : Set ℕ} {d p q r x y : ℕ} in
+/-- **Prime tests.**  For a set of primes `S`, `PrimeTests S` holds exactly when `S` has at
+most one element, is a pair `{p, q}` with primes `p < q` and `(p − 1) q + 1 = p ^ e`
+for some `e ≥ 2`, or contains every prime smaller than any of its members. -/
+theorem primeTestsClassification : PrimeTestsClassification := by
   sorry
 
 end PrimeSupport.Statement

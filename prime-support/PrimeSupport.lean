@@ -7,3 +7,9 @@ import PrimeSupport.PrimeSupportLocal
 import PrimeSupport.PrimeSupportMissing
 import PrimeSupport.PrimeSupportGeneration
 import PrimeSupport.PrimeSupportGenerationStatements
+import PrimeSupport.PrimeSupportPrimeTests
+import PrimeSupport.PrimeSupportPrimeTestsStatements
+import PrimeSupport.PrimeSupportOneModulus
+import PrimeSupport.PrimeSupportOneModulusStatements
+import PrimeSupport.PrimeSupportOneModulusTable
+import PrimeSupport.PrimeSupportOneModulusCore

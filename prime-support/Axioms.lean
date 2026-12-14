@@ -12,6 +12,12 @@ import Solution
 #print axioms PrimeSupport.Statement.formulaCorrections
 #print axioms PrimeSupport.Statement.threeFactorCover
 #print axioms PrimeSupport.Statement.shortPrimeStep
+#print axioms PrimeSupport.Statement.minusOne
+#print axioms PrimeSupport.Statement.twoThree
+#print axioms PrimeSupport.Statement.exception23
+#print axioms PrimeSupport.Statement.reachAll
+#print axioms PrimeSupport.Statement.singleModulus
+#print axioms PrimeSupport.Statement.primeTestsClassification
 #print axioms PrimeSupport.a381803
 #print axioms PrimeSupport.fibreReduction
 #print axioms PrimeSupport.missingBound
@@ -26,3 +32,9 @@ import Solution
 #print axioms PrimeSupport.shortPrimeStep
 #print axioms PrimeSupport.singleUnit
 #print axioms PrimeSupport.repeatedPrime
+#print axioms PrimeSupport.minusOne
+#print axioms PrimeSupport.twoThree
+#print axioms PrimeSupport.exception23
+#print axioms PrimeSupport.reachAll
+#print axioms PrimeSupport.singleModulus
+#print axioms PrimeSupport.primeTestsClassification

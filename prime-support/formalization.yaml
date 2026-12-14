@@ -22,6 +22,16 @@ project:
     classification of moduli combines proofs of Zagaynov and Eureka Cooper with the two-prime
     case, and no priority is claimed for it. Whether infinitely many repunit pairs exist,
     asymptotic counts, and estimates of A381803(n) beyond the lower bound are not claimed.
+    We also formalize a classification of divisor-closed subgroups modulo a prime that contain
+    2 and 3, including the exception at 23, and use it to classify prime sets stable under
+    reduction modulo their own primes. These two results are new as far as found. The statement
+    that a divisor-closed subgroup containing −1 is the whole unit group has an elementary
+    least-nonmember proof, and its quadratic case is classical; the generation and
+    single-modulus forms are corollaries. Specializing to the subgroup of squares yields, by a
+    paper argument, the classical square-root bound attributed to Nagell by Moser. Craig J.
+    Beisel's OEIS A351899 and Cole Dexter's containment note treat the related case of a
+    subgroup with two prime generators. A general classification of proper divisor-closed
+    subgroups at prime moduli is not claimed.
   authors:
     - "Michael R. Eaton"
   responsible_maintainers:
@@ -30,7 +40,7 @@ project:
 
 classification:
   arxiv: [math.NT]
-  msc2020: [11A07, 11A41, 11B83]
+  msc2020: [11A07, 11A15, 11A41, 11B83]
 
 automation:
   methods:
@@ -52,7 +62,10 @@ review:
     An independent review checked the module cache and used fresh imports to re-print the
     headline axioms, compared the definitions with the OEIS entries, recomputed the counts and
     A381525 for n up to 10000 against the OEIS b-files, tested small cases exhaustively, and
-    surveyed public prior work. Further reviews compared the public description with
+    surveyed public prior work. A further independent review of the one-modulus theorems used
+    fresh imports to check their axioms, independently replayed the certificate table, compared
+    an exhaustive scan of proper nontrivial subgroups at prime moduli below 2,000,000 with the
+    author's enumeration, and surveyed public prior work. Further reviews compared the public description with
     the Lean statements and sources. No human mathematician has reviewed the work.
 
 sources:
@@ -63,7 +76,7 @@ sources:
     url: "https://oeis.org/A381803"
     author_endorsement: not-contacted
     note: "The sequence and, in its Comments since 13 December 2026, the conjecture proved here. Related entries of the same author: A381800, A381801, A381804, A381525, A395900, A395984, A382438, A396324, A396967, A396969. A395900 already states that its count vanishes on prime powers and on the terms of A381525."
-  - title: "Stable sets of primes, two-prime generation and zero sets"
+  - title: "Stable sets of primes, two-prime generation, zero sets and one-modulus subgroups"
     type: original-proof
     relationship: other
     note: "The arguments are presented here. The README describes earlier results used for comparison and the limits of the prior-work search."
@@ -102,6 +115,24 @@ sources:
     authors: ["E. Cooper"]
     url: "https://github.com/qcheng-cbot/oeis-lean-proofs"
     note: "File A396967.typ. Gives the exclusion of three distinct prime factors."
+  - title: "An Introduction to the Theory of Numbers, §1.5 Congruences"
+    type: other
+    relationship: background
+    authors: ["L. Moser"]
+    url: "https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/An_Introduction_to_the_Theory_of_Numbers_(Moser)/01%3A_Chapters/1.05%3A_Congruences"
+    note: "Credits Nagell, spelled Nagel there, with the square-root bound on the least quadratic nonresidue and lists 7 and 23 as exceptions; 3 is an exception by inspection."
+  - title: "OEIS A351899"
+    type: other
+    relationship: background
+    authors: ["C. J. Beisel"]
+    url: "https://oeis.org/A351899"
+    note: "Beisel's containment conjecture. For a prime modulus, its condition is the special case of divisor closure in which the subgroup has exactly two prime least representatives."
+  - title: "A subgroup containment for prime nondivisors of a modulus"
+    type: paper
+    relationship: background
+    authors: ["C. Dexter"]
+    url: "https://co-dex.io/papers/arxiv/subgroups-of-prime-nondivisors.pdf"
+    note: "Dated 29 November 2026. The paper proves Beisel's containment under the same remainder condition for arbitrary units represented by 1 < p < q < k. Left to Solve PR 82012 (statement), PR 83659 (proof) and PR 122385 (shorter proof) of https://github.com/lefttosolve2/open-math-agents address Beisel's original prime-generator statement. The later Lean proof by ANaka gives containment for arbitrary unit representatives under a condition only on the least residues of pⁱq."
   - title: "Mathlib v4.36.0"
     type: repository
     relationship: background

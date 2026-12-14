@@ -76,6 +76,8 @@ abstract: >-
   squarefree nor a prime power, some residue modulo n that is not coprime to n is not the remainder
   of any positive integer whose prime factors all divide n; with the classification of sets of
   primes stable under least remainders modulo their own primes and, when they contain 2, twice their
-  odd primes, the two-prime generation criterion, the zero sets of A381803 and A395900, and the
-  common zero set of A381803 and A381804. Michael De Vlieger introduced the residue sequences and
-  the objects they count and posed the A381803 conjecture.
+  odd primes, the two-prime generation criterion, the zero sets of A381803 and A395900, the common
+  zero set of A381803 and A381804, and, for one prime modulus, the classification of divisor-closed
+  subgroups containing 2 and 3, including the exception at 23, and of prime sets stable under
+  reduction modulo their own primes. Michael De Vlieger introduced the residue sequences and the
+  objects they count and posed the A381803 conjecture.

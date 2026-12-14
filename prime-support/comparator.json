@@ -13,7 +13,13 @@
     "PrimeSupport.Statement.jointClassification",
     "PrimeSupport.Statement.formulaCorrections",
     "PrimeSupport.Statement.threeFactorCover",
-    "PrimeSupport.Statement.shortPrimeStep"
+    "PrimeSupport.Statement.shortPrimeStep",
+    "PrimeSupport.Statement.minusOne",
+    "PrimeSupport.Statement.twoThree",
+    "PrimeSupport.Statement.exception23",
+    "PrimeSupport.Statement.reachAll",
+    "PrimeSupport.Statement.singleModulus",
+    "PrimeSupport.Statement.primeTestsClassification"
   ],
   "definition_names": [],
   "permitted_axioms": [

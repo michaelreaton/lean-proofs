@@ -9,8 +9,10 @@ Robert Leshner, Cole Dexter and bnb9001. Dexter gives a general criterion for un
 
 We classify sets of primes stable under least remainders modulo their own primes and, when they
 contain 2, twice their odd primes. We derive the two-prime generation criterion, classify the zero
-sets of A381803 and A395900, and classify the common zero set of A381803 and A381804. This is
-elementary number theory. The residue sequences, the objects they count and the conjecture are
+sets of A381803 and A395900, and classify the common zero set of A381803 and A381804. We
+formalize a classification of divisor-closed subgroups modulo a prime that contain 2 and 3,
+including the exception at 23, and use it to classify prime sets stable under reduction modulo
+their own primes. This is elementary number theory. The residue sequences, the objects they count and the conjecture are
 Michael De Vlieger's.
 
 ## The problem
@@ -99,10 +101,55 @@ Hence every prime ℓ > 5 is such a product modulo 2p for some prime p with ℓ/
 prime p < 7 is 7 the least nonnegative remainder modulo 2p of a product of two nonnegative integers
 below p.
 
-**Scope.** We do not address whether there are infinitely many prime pairs p < q with q a base-p
+## One prime modulus
+
+The stability results above test a set of primes at several moduli. Here the modulus is one prime d.
+For a subgroup H of the units modulo d, `Mem H x` says that the class of x lies in H. H is
+*divisor-closed* (`DivisorClosed`) when every prime divisor of each least positive representative
+of H again lies in H. `Reach d` is the least set containing 2 and 3 that is closed under
+multiplication modulo d and under passing from a positive member to its prime divisors, and
+`PrimeTests S` asks for `StableAt S p` at each p in S only.
+
+**Minus one** (`minusOne`). For a prime d, if a subgroup of the units modulo d contains the prime
+divisors of each of its least positive representatives and also contains −1, it is the whole unit
+group. This follows by considering the least positive representative outside the subgroup, in the
+spirit of the classical least-quadratic-nonresidue argument.
+
+**Two and three** (`twoThree`, `exception23`). We prove in Lean that a divisor-closed subgroup of
+the units modulo a prime d containing the classes of 2 and 3 is the full unit group, apart from the
+proper subgroup of nonzero squares at d = 23, whose least representatives are 1, 2, 3, 4, 6, 8, 9,
+12, 13, 16 and 18. Specializing to the subgroup of squares yields, by a paper argument, the
+classical square-root bound attributed to Nagell by Moser, with odd-prime exceptions 3, 7 and 23.
+Craig J. Beisel's OEIS [A351899](https://oeis.org/A351899) and the containment result of Cole
+Dexter's [note](https://co-dex.io/papers/arxiv/subgroups-of-prime-nondivisors.pdf) treat the related case of a subgroup with two prime generators and a
+restriction on all least representatives.
+
+**Generation from 2 and 3** (`reachAll`). Equivalently, for a prime d ≥ 5, starting from 2 and 3,
+repeatedly multiplying modulo d and adjoining the prime divisors of reached positive residues
+produces every nonzero residue if d ≠ 23, and exactly the nonzero squares if d = 23.
+
+**One modulus** (`singleModulus`). In the least-remainder setting of Michael De Vlieger's OEIS
+A381801, suppose an arbitrary set S contains 2 and 3 and every nonzero remainder of a positive
+integer supported on S modulo a prime d ≥ 5 is again supported on S. Then every prime below d
+belongs to S, or d = 23 and the primes below d in S are exactly 2, 3 and 13. The set {2, 3, 13}
+realizes the exception.
+
+**Prime tests only** (`primeTestsClassification`). A set of primes S passes those tests at every
+prime in S exactly when it has at most one element, is a pair {p, q} with primes p < q and
+(p − 1)q + 1 = pᵉ for some e ≥ 2, or contains with each of its primes every smaller prime. The
+proof uses the previous local-stability argument for the two- and three-prime cases, including the
+repunit mechanism present in Daniel Zagaynov's proof for De Vlieger's OEIS A382438, and applies
+the single-modulus result to obtain the initial segments.
+
+## Scope
+
+We do not address whether there are infinitely many prime pairs p < q with q a base-p
 repunit (for p = 2 this asks whether there are infinitely many Mersenne primes). We give no
 asymptotic counts for A381525 or the zero sets, no general estimate of A381803(n) beyond the lower
-bound φ(m) − 1, and no bound on derivation length in `Generated`.
+bound φ(m) − 1, and no bound on derivation length in `Generated`. Beyond the case of subgroups
+containing both 2 and 3, a general classification of proper divisor-closed subgroups at prime
+moduli remains open here, including whether the proper subgroups containing 2 occur only at
+Mersenne primes and at 23.
 
 ## What is known elsewhere
 
@@ -153,6 +200,31 @@ A381803 and A381804. Zagaynov's proof contains the repunit equation in fixed-mod
 gives the prime-power values, and A395900 states that its count vanishes on prime powers and on
 A381525. See the credited proofs for the classification of moduli.
 
+For the one-modulus results, Moser's *An Introduction to the Theory of Numbers*,
+[§1.5](https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/An_Introduction_to_the_Theory_of_Numbers_(Moser)/01%3A_Chapters/1.05%3A_Congruences), credits Nagell, spelled “Nagel” there, with the square-root bound and lists 7 and
+23 as exceptions. The additional odd prime 3 is an exception by inspection. Craig J. Beisel posed
+the containment conjecture in [A351899](https://oeis.org/A351899). The general-unit version is
+proved in [*A subgroup containment for prime nondivisors of a modulus*](https://co-dex.io/papers/arxiv/subgroups-of-prime-nondivisors.pdf),
+dated 29 November 2026 and bylined Cole Dexter. The
+[edition cited by A351899](https://co-dex.io/papers/subgroups-of-prime-nondivisors.pdf) lists two
+AI systems beside him on its byline. For Beisel's original prime-generator conjecture, romechenko
+supplied the Lean statement in
+[PR 82012](https://github.com/lefttosolve2/open-math-agents/pull/82012), Cole Dexter submitted
+the Lean proof in [PR 83659](https://github.com/lefttosolve2/open-math-agents/pull/83659), and
+Preston Coleman supplied a shorter proof in
+[PR 122385](https://github.com/lefttosolve2/open-math-agents/pull/122385). All three pull
+requests merged. [ANaka's later Lean proof](https://github.com/lefttosolve2/open-math-agents/commit/4fea264797a691855fe64db0f27b10a2eddbee37) gives containment for arbitrary unit
+representatives under a condition only on the least residues of pⁱq.
+For prime d, Beisel's condition is the special case of divisor closure in which H has exactly two
+prime least representatives. Dexter's proof obtains H = ⟨p⟩ for the smaller one and works for
+composite moduli as well.
+
+In the sources searched, `twoThree` with `exception23`, and `primeTestsClassification`, are new as
+far as found. `minusOne`, `reachAll` and `singleModulus` are known or easy. For `minusOne` the
+general statement has an elementary least-nonmember proof, and the quadratic case is classical.
+`reachAll` is the generation version of `twoThree`, and `singleModulus` is the supported-remainder
+corollary of the same arithmetic core.
+
 On 13 and 14 December 2026 we searched the OEIS entries and histories, Left to Solve, GitHub
 issues, pull requests and repository names, and the contents of public proof repositories. We also
 searched Zenodo by identifier, OpenAlex, the Palomar registry, MathOverflow and Mathematics Stack
@@ -185,6 +257,12 @@ what is claimed needs to read only `Challenge.lean`.
 | `PrimeSupport.Statement.formulaCorrections` | `PrimeSupport.formulaCorrections` | The two formula lines fail at 10 and at 14. |
 | `PrimeSupport.Statement.threeFactorCover` | `PrimeSupport.threeFactorCover` | For odd n ≥ 5, every residue r with 0 < r < 2n and r ≠ n is a product of three positive integers below n modulo 2n. |
 | `PrimeSupport.Statement.shortPrimeStep` | `PrimeSupport.shortPrimeStep` | Every prime ℓ > 5 is a remainder of a product of three positive integers below some prime p < ℓ modulo 2p. For ℓ = 7 there is no such two-factor representation with p < 7. |
+| `PrimeSupport.Statement.minusOne` | `PrimeSupport.minusOne` | For a prime d, a divisor-closed subgroup of the units modulo d that contains −1 is the whole unit group. |
+| `PrimeSupport.Statement.twoThree` | `PrimeSupport.twoThree` | For a prime d, a divisor-closed subgroup containing the classes of 2 and 3 is the full unit group, or d = 23 and its least representatives are those of the nonzero squares. |
+| `PrimeSupport.Statement.exception23` | `PrimeSupport.exception23` | Modulo 23 there is a proper divisor-closed subgroup containing 2 and 3, and the nonzero squares have least representatives 1, 2, 3, 4, 6, 8, 9, 12, 13, 16 and 18. |
+| `PrimeSupport.Statement.reachAll` | `PrimeSupport.reachAll` | For a prime d ≥ 5, 2 and 3 reach every nonzero residue by multiplication modulo d and passing to prime divisors exactly when d ≠ 23; modulo 23 they reach exactly the nonzero squares. |
+| `PrimeSupport.Statement.singleModulus` | `PrimeSupport.singleModulus` | A set containing 2 and 3 and stable at one prime d ≥ 5 contains every prime below d, or d = 23 and its primes below 23 are exactly 2, 3 and 13; {2, 3, 13} is stable at 23. |
+| `PrimeSupport.Statement.primeTestsClassification` | `PrimeSupport.primeTestsClassification` | The sets of primes stable at each of their own primes: at most one element, a repunit pair, or with each prime every smaller prime. |
 
 The library also proves `PrimeSupport.singleUnit` and `PrimeSupport.repeatedPrime`, described
 above. The Lean statement of `fibreReduction` uses natural-number remainders, also at m = 0.
@@ -207,7 +285,7 @@ theorems without proving them; `Solution.lean` and the library contain no `sorry
 at direct Mathlib imports that Mathlib is designed for use with Lean's module system. The files
 here are ordinary Lean files. These warnings do not affect the build or the checks. The axiom
 check covers the
-twelve statements, their library proofs, `singleUnit` and `repeatedPrime`; they use `propext`,
+eighteen statements, their library proofs, `singleUnit` and `repeatedPrime`; they use `propext`,
 `Classical.choice` and `Quot.sound` only. There is no `native_decide` and no added axiom.
 `lake comparator --config comparator.json` accepted the solution, ending with
 `Your solution is okay!`.
@@ -249,6 +327,23 @@ Divide the target by n − 4 and take the least nonnegative remainder x. The exc
 x ≠ 0, n. If x < n use (n − 4)·1·x. Otherwise use (n − 2)·(n − 2)·(2n − x). Bertrand's postulate
 supplies a prime p between ℓ/2 and ℓ for the prime step. For ℓ = 7 the only possible p is 5, and
 no two numbers from 1 through 4 have product with remainder 7 modulo 10.
+
+*One prime modulus.* Let H be a proper divisor-closed subgroup modulo a prime d and n the least
+positive integer outside H. Then n is prime, n < d, and 1, …, n − 1 lie in H. The remainder
+r = d mod n is positive and lies in H. If −1 were in H, so would d − r, which is below d and
+divisible by n, a contradiction. If 2 and 3 lie in H, every odd member s < d with n dividing d + s
+would put (d + s)/2 in H, again a multiple of n below d; four products of small members supply
+such an s whenever d ≥ 2n², so d < 2n². With B = ⌊√d⌋, j = (B + 1)² − d and a = ⌊√j⌋ + 1, for n ≥ 56
+both a and a + 1 make (B + 1 − a)(B + 1 + a) the negative of a member, with both factors below 2n.
+Each product then has a factor outside H, hence odd, its two factors have the same parity, and
+the larger factors of the two products are consecutive, a contradiction. So n < 56 and
+d < 2·55² = 6050. For each d from 5 to 6049 other than 23 a table gives a proper divisor of d or a
+short derivation of d − 1 from 2 and 3, and Lean's kernel evaluates its checker (`decide +kernel`,
+without `native_decide`). Modulo 23 the powers of 2 are the eleven nonzero squares, and a member
+outside them would put −1 in H. For the prime tests, the two least primes give the repunit
+equation for pairs. For sets with at least three primes, the argument at the three least primes
+forces 2, 3 and 5. Apply `singleModulus` at each tested prime d ≥ 5 to obtain all smaller primes.
+At d = 23 the exceptional branch is impossible because it omits 5.
 
 ## How this was made
 
