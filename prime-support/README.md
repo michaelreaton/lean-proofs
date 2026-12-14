@@ -7,6 +7,8 @@ all divide n. For such n, if p is prime and p² divides n, the residue n − p i
 argument is the one-prime analogue of the witness k − rad(k) for powerful k > 4 used by
 Robert Leshner, Cole Dexter and bnb9001. Dexter gives a general criterion for unit quotients.
 
+A six-page paper on these results is in [paper/prime-support.pdf](paper/prime-support.pdf).
+
 We classify sets of primes stable under least remainders modulo their own primes and, when they
 contain 2, twice their odd primes. We derive the two-prime generation criterion, classify the zero
 sets of A381803 and A395900, and classify the common zero set of A381803 and A381804. We
@@ -360,7 +362,8 @@ specialist has refereed this work. Corrections are welcome.
 
 Author: Michael R. Eaton.
 
-Licence: Apache License 2.0, see [LICENSE](../LICENSE) at the root of the repository.
+Licence: Apache License 2.0, see [LICENSE](../LICENSE) at the root of the repository. The paper in
+`paper/` is released under CC BY 4.0.
 
 To cite this work, use [CITATION.cff](../CITATION.cff). Provenance, sources and the role of AI
 systems are recorded in [formalization.yaml](formalization.yaml).
