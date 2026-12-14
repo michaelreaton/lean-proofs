@@ -1,0 +1,89 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Removing a nail at fixed threshold in the picture-hanging puzzle"
+  description: >-
+    For 1 ≤ k ≤ n we turn a k-out-of-(n + 1) picture hanging into a k-out-of-n one. We give a
+    threshold-preserving puncturing operation that answers Verhoeff's §8 question 6. Below the top
+    threshold it is a word-independent group substitution. With an input-dependent choice of its
+    parameters the reduced length increases by at most a factor 1 + (2k + 1)/(n + 1). At the top
+    threshold a group homomorphism is impossible, and the output is the product of the n nails
+    whatever the input. We found no earlier answer in the public sources searched; one related
+    Zenodo record has restricted files. The operation neither guarantees shortening nor preserves
+    optimality, and Verhoeff's questions 1 and 4 are not answered.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.GR]
+  msc2020: [20E05, 00A08]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents found the construction and wrote the Lean proofs. The author directed the work
+        and takes responsibility for the statements, the proofs and their description. Every
+        proof is checked by the Lean kernel and depends only on propext, Classical.choice and
+        Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    An independent review re-elaborated the Lean modules, re-printed the axioms, compared the
+    definitions with section 2 of the source, checked the decoder and length arguments, tested
+    every substitution on the printed words outside Lean, and surveyed public prior work. No human
+    mathematician has reviewed the work.
+
+sources:
+  - title: "The k-out-of-n picture-hanging puzzle: shorter solutions for small k and n − k"
+    type: paper
+    relationship: background
+    authors: ["T. Verhoeff"]
+    url: "https://arxiv.org/abs/2605.27617v1"
+    author_endorsement: not-contacted
+    note: "arXiv:2605.27617v1 (2026). The definitions of section 2, the words of section 6 and question 6 of section 8."
+  - title: "Picture-Hanging Puzzles"
+    type: paper
+    relationship: background
+    authors: ["E. D. Demaine", "M. L. Demaine", "Y. N. Minsky", "J. S. B. Mitchell", "R. L. Rivest", "M. Pătraşcu"]
+    url: "https://arxiv.org/abs/1203.3602v2"
+    note: "Theory of Computing Systems 54 (2014) 531-550. The removal convention."
+  - title: "Faulty picture-hanging improved"
+    type: paper
+    relationship: background
+    authors: ["J. Wästlund"]
+    url: "https://arxiv.org/abs/2102.00984v1"
+    note: "arXiv:2102.00984v1 (2021). The retained-nail convention."
+  - title: "Minimum winding lengths for k-out-of-n picture hanging, and the open case 3-out-of-5"
+    type: paper
+    relationship: background
+    authors: ["Korea Superintelligence Labs"]
+    url: "https://lean.up.railway.app/papers/picture-hanging-v1.pdf"
+    note: "Undated preprint, retrieved 12 December 2026. Its deletion operation lowers the threshold."
+  - title: "Explore SAT solving for shortest picture-hanging solutions beyond brute-force reach"
+    type: other
+    relationship: background
+    authors: ["T. Verhoeff"]
+    note: "Issue 1 of the GitLab project Picture-Hanging Puzzles, 22 September 2026."
+  - title: "minimal picture-hanging words: planar cancellation, packings and a shannon capacity"
+    type: paper
+    relationship: background
+    authors: ["M. Miccinesi"]
+    url: "https://doi.org/10.5281/zenodo.23921296"
+    note: "Zenodo record, 3 November 2026, with restricted files; the manuscript could not be read."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies free groups, their reduced words and homomorphisms."

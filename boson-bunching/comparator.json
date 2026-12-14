@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BosonBunching.Statement.threeSetAnomalousBunching",
+    "BosonBunching.Statement.ineq13FailsForThreeSets",
+    "BosonBunching.Statement.positiveOverlapAnomalousBunching",
+    "BosonBunching.Statement.mathlibOnly_threeSetAnomalousBunching"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

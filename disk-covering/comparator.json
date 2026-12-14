@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiskCover.Statement.noSeparatedAssignment",
+    "DiskCover.Statement.notCoverableClosed",
+    "DiskCover.Statement.sigmaAtMost41",
+    "DiskCover.Statement.sigmaSSupAtMost41",
+    "DiskCover.Statement.positiveControl"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

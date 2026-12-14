@@ -37,6 +37,22 @@ keywords:
   - prime factors
   - repunits
   - primitive roots
+  - block stacking
+  - overhang
+  - statics
+  - boson bunching
+  - permanents
+  - boson sampling
+  - bounded influence
+  - Hegselmann-Krause model
+  - unit disk covering
+  - discrete geometry
+  - computer-assisted proof
+  - Peres conjecture
+  - bound entanglement
+  - Bell nonlocality
+  - picture-hanging puzzles
+  - free groups
 abstract: >-
   Machine-checked proofs (Lean 4, Mathlib), one project per result. (1) The five-variable
   Selkov model of glycolysis, with positive rate constants, positive total enzyme and whole
@@ -81,3 +97,31 @@ abstract: >-
   subgroups containing 2 and 3, including the exception at 23, and of prime sets stable under
   reduction modulo their own primes. Michael De Vlieger introduced the residue sequences and the
   objects they count and posed the A381803 conjecture.
+  (10) In the scalar model of Jung's shield architecture for block stacking, no loaded spine
+  attaining the loaded-spine bound can carry all its counterweights in one tower on a shield for any
+  N >= 52, nor on the first two shields for N >= 36 or on the first shield for N >= 22; Lean
+  verifies the scalar exclusion, and the derivation of the scalar conditions from the architecture
+  is given in writing.
+  (11) A counterexample to the three-set extension of Pioge, Novo and Cerf's bunching inequality
+  (arXiv:2601.13792v1): fifteen photons in three equally populated polarization states, pairwise
+  non-orthogonal, yield a 0.3734% relative increase in the ideal two-output bunching probability,
+  and a separate 19-photon example with strictly positive real pairwise overlaps a 4.2506% increase;
+  four pairwise non-orthogonal states were already known to suffice.
+  (12) In the scalar synchronized bounded-influence model of Hegarty, Ognissanti and Wedin
+  (arXiv:2610.37246v1) a trajectory of 19 agents with positive radii and exactly four distinct
+  opinions at every time approaches no periodic sequence; with rational data the same model on 19
+  agents has exact cycles of least period 34 and 34n-1 for every n >= 1.
+  (13) There are 42 rational points that cannot be covered by any family of closed unit disks with
+  pairwise disjoint interiors, even with tangencies allowed; for the open-disk problem of Bundo and
+  Nakai (arXiv:2612.13642v1) the bounds are 12 <= sigma <= 41, improving their upper bound of 42.
+  (14) An explicit rational two-qutrit state, invariant under partial transposition, is entangled
+  and undistillable under separable operations with postselection and limits on any number of
+  copies, yet violates the Bell inequality of Vertesi and Brunner (arXiv:1405.4502) by more than
+  2.65e-4: a formal verification of a counterexample to the Peres conjecture, known mathematics; for
+  all sufficiently large n, product measurements on n copies win an n-fold threshold game with
+  probability > 1 - eps while classical strategies win with probability < eps.
+  (15) A threshold-preserving puncturing operation answering question 6 of section 8 of Verhoeff
+  (arXiv:2605.27617v1): below the top threshold a word-independent free-group substitution turns
+  k-out-of-(n + 1) picture-hanging solutions into k-out-of-n ones, with reduced length growing by at
+  most a factor 1 + (2k + 1)/(n + 1) for a suitable choice; at the top threshold no group
+  homomorphism works.

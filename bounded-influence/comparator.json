@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BoundedInfluence.Statement.main",
+    "BoundedInfluence.Statement.nonConvergent",
+    "BoundedInfluence.Statement.notEventuallyPeriodic",
+    "BoundedInfluence.Statement.noAsymptoticPeriod",
+    "BoundedInfluence.Statement.combined",
+    "BoundedInfluence.Statement.rational_cycle_33",
+    "BoundedInfluence.Statement.rational_cycle_34",
+    "BoundedInfluence.Statement.rational_cycle_family",
+    "BoundedInfluence.Restated.Statement.nineteen_agents_no_asymptotic_period",
+    "BoundedInfluence.Restated.Statement.nineteen_agents_no_periodic_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,103 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Forty-two points that disjoint unit disks cannot cover"
+  description: >-
+    There are 42 rational points that cannot be covered by any family of closed unit disks with
+    pairwise disjoint interiors, even with tangencies allowed. For the open-disk problem of Bundo
+    and Nakai, the bounds are 12 ≤ σ ≤ 41, improving their upper bound of 42. The lower bound is
+    theirs. We give the coordinates and a finite certificate for the upper bound, checked by the
+    Lean 4 kernel. We found no earlier upper bound of 41 or less in the sources searched. No
+    claim is made that 41 is sharp, and the exact-covering problem is not addressed.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [52C15, 52C17]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        A numerical search by the agents suggested the points; the proof makes no assumption about
+        it. The agents wrote the Lean proofs; the quadtree, the candidate masks and the search
+        certificate were generated outside Lean and are checked in the kernel with
+        decide +kernel, so nothing about them is trusted. The author directed the work and takes
+        responsibility for the statements, the proofs and their description. Every proof is
+        checked by the Lean kernel and depends only on propext, Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    An independent review re-printed the axioms, compared the definitions with the source,
+    re-elaborated eight of the Lean modules with the remaining dependencies cached, followed the
+    certificate chain from the kernel checks to the statements, independently computed the 1,711
+    nonempty point sets cut out by single closed unit disks, excluded the closed case by its own
+    exact search with a margin of 0.00068, and surveyed public prior work. No human mathematician
+    has reviewed the work.
+
+sources:
+  - title: "Improved Bounds for Two Unit Disk Covering Problems"
+    type: paper
+    relationship: background
+    authors: ["S. Bundo", "T. Nakai"]
+    url: "https://arxiv.org/abs/2612.13642v1"
+    author_endorsement: not-contacted
+    note: "arXiv:2612.13642v1 (2026). The definition of coverable sets and of sigma in section 2, Theorem 1 (43 points, sigma <= 42) and Theorem 3 (sigma >= 12). Verification code and certificates: doi:10.5281/zenodo.24749021."
+  - title: "Any 12 points can be covered by disjoint unit disks"
+    type: paper
+    relationship: background
+    authors: ["P. Perrault"]
+    url: "https://arxiv.org/abs/2612.16399v1"
+    note: "arXiv:2612.16399v1 (2026), with a Lean formalisation at https://github.com/p2perrault/cover12points. The twelve-point guarantee for closed disks with disjoint interiors."
+  - title: "Covering points with disjoint unit disks"
+    type: paper
+    relationship: background
+    authors: ["G. Aloupis", "R. A. Hearn", "H. Iwasawa", "R. Uehara"]
+    url: "https://2012.cccg.ca/papers/paper13.pdf"
+    note: "CCCG 2012, pp. 41-46. Eleven points after correction; a 50-point obstruction and a numerical 45-point candidate."
+  - title: "Ten dots and its solution"
+    type: other
+    relationship: background
+    authors: ["N. Inaba"]
+    url: "http://inabapuzzle.com/hirameki/suuri_4.html"
+    note: "In Japanese (2008). The ten-point guarantee."
+  - title: "Packing-constrained point coverings"
+    type: paper
+    relationship: background
+    authors: ["V. Elser"]
+    url: "https://arxiv.org/abs/1101.3468"
+    note: "arXiv:1101.3468 (2011). A 55-point obstruction."
+  - title: "On covering of any point configuration by disjoint unit disks"
+    type: paper
+    relationship: background
+    authors: ["Y. Okayama", "M. Kiyomi", "R. Uehara"]
+    url: "https://www.cccg.ca/proceedings/2011/papers/paper5.pdf"
+    note: "CCCG 2011, 393-397. A 53-point obstruction."
+  - title: "Forty-five points that cannot be covered by disjoint unit disks: a computer-assisted proof"
+    type: paper
+    relationship: background
+    authors: ["E. Canatan"]
+    url: "https://doi.org/10.5281/zenodo.23414161"
+    note: "Zenodo deposit (2026), known here from its DataCite description."
+  - title: "A 44-point configuration not coverable by disjoint unit disks"
+    type: paper
+    relationship: background
+    authors: ["T. Nakai", "S. Bundo"]
+    note: "EuroCG 2026, 42-47."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies the Euclidean plane, metric balls and finite sets."

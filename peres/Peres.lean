@@ -1,0 +1,12 @@
+import Peres.Peres
+import Peres.PeresWitness
+import Peres.PeresExact
+import Peres.PeresBell
+import Peres.PeresPPT
+import Peres.PeresProtocol
+import Peres.PeresClassical
+import Peres.PeresGame
+import Peres.PeresMoments
+import Peres.PeresQuantum
+import Peres.PeresTrial
+import Peres.PeresTensor

@@ -1,0 +1,86 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "A single counterweight tower in Jung's shield architecture"
+  description: >-
+    In the scalar model of Jung's shield architecture, no loaded spine attaining the loaded-spine
+    bound can carry all its counterweights in one tower on a shield for any N ≥ 52. Lean verifies
+    the scalar exclusion. The derivation of the scalar conditions from the architecture is given
+    separately in writing. The corresponding thresholds are 36 for the first two shields and 22
+    for the first shield. We found no earlier exclusion for every N above 51 in this architecture
+    in the sources searched. Nothing is claimed about other architectures or stacks below the
+    bound, and Paterson and Zwick's Conjecture 3.9 is not settled.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.MG, math.OC]
+  msc2020: [70C20, 00A08]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents developed the exclusion argument and wrote the Lean proofs; the certificates
+        were generated outside Lean and are checked in the kernel with decide +kernel, so nothing
+        about them is trusted. The derivation of the scalar conditions from the mechanics is
+        written mathematics and is not formalised. The author directed the work and takes
+        responsibility for the statements, the proofs and their description. Every proof is
+        checked by the Lean kernel and depends only on propext, Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    An independent review re-printed the axioms, re-elaborated the seven common modules and three
+    of the 26 certificate files with cached imports, checked the derivation of the scalar
+    conditions and the equality case of the overhang bound in writing, recomputed the optima and
+    the placement tests at 80-digit precision, and surveyed public prior work. No human
+    mathematician has reviewed the work.
+
+sources:
+  - title: "Exact spinal overhangs for 32 through 60 blocks"
+    type: paper
+    relationship: background
+    authors: ["H. C. Jung"]
+    url: "https://doi.org/10.5281/zenodo.25078492"
+    author_endorsement: not-contacted
+    note: "Zenodo deposit, v1.0.1 (11 December 2026). The shield architecture of sections 1-2, Table 1 and the question of single towers above 51 blocks."
+  - title: "The exact maximum overhang of five blocks on a single base"
+    type: paper
+    relationship: background
+    authors: ["H. C. Jung"]
+    url: "https://doi.org/10.5281/zenodo.24981304"
+    note: "Zenodo deposit, v1.0.1 (9 December 2026). The loaded-spine bound (section 2), the pair bound (section 4) and Proposition 3."
+  - title: "Exact spinal overhang for 20 through 31 blocks and two non-spinal stacks"
+    type: paper
+    relationship: background
+    authors: ["H. C. Jung"]
+    url: "https://doi.org/10.5281/zenodo.24980872"
+    note: "Zenodo deposit, v1.0.2 (9 December 2026). Section 5 asks for an algebraic proof of infeasibility on the top shield for all N >= 22."
+  - title: "Overhang"
+    type: paper
+    relationship: background
+    authors: ["M. Paterson", "U. Zwick"]
+    url: "https://arxiv.org/abs/0710.2357v1"
+    note: "Amer. Math. Monthly 116 (2009), 19-44. Spines, the stationarity equation and Conjecture 3.9."
+  - title: "Exact Spinal Optima and Numerical Bounds for the Single-Root Maximum Overhang Problem"
+    type: paper
+    relationship: background
+    authors: ["A. Zha", "Q. Zhuang", "Q. Chang"]
+    url: "https://arxiv.org/abs/2611.37113v1"
+    note: "arXiv:2611.37113v1 (2026). The shield reconstruction of Appendix A.1."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies real and rational arithmetic and finite sums."

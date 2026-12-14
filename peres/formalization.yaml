@@ -1,0 +1,84 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "A bound-entangled two-qutrit state that violates a Bell inequality"
+  description: >-
+    A Lean 4 proof, on the standard axioms, that an explicit rational two-qutrit state, invariant
+    under partial transposition and found by numerical optimisation of a Vertesi-Brunner-type
+    ansatz, is entangled and undistillable (any number of copies, under all separable operations
+    with postselection and limits, singlet fidelity <= 1/d), yet violates the Vertesi-Brunner Bell
+    inequality by more than 2.65e-4: a formal verification of a counterexample to the Peres
+    conjecture. For the same state, for all sufficiently large n, product measurements on n copies
+    win an n-fold threshold game with probability > 1 - eps, while every classical strategy with
+    shared randomness wins with probability < eps. Formalisation of known mathematics; the state is
+    not that of Vertesi and Brunner, the amplification is qualitative, and no new physics or
+    priority is claimed.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [quant-ph, math-ph]
+  msc2020: [81P40, 81P45, 81P15]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents chose the result to formalise, found the rational parameters of the witness by
+        an untrusted numerical optimisation and wrote the Lean proofs. The author directed the work
+        and takes responsibility for the statements, the proofs and their description. The
+        identities of the rational witness and its strict score bound are checked in the kernel
+        with decide +kernel. Every proof is checked by the Lean kernel and depends only on propext,
+        Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    The review re-printed the axioms, re-elaborated every file from source, compared each
+    definition with the standard notions (density matrices, separability, the local polytope,
+    the partial transpose, separable operations with postselection, the threshold game),
+    recomputed the witness in exact rational arithmetic, rebuilt the state and measurements of
+    Vertesi and Brunner and their inequality value, checked the amplification by hand and surveyed
+    public prior work. The separate guessing-bound remark was moved out of the headline theorem
+    after the review. No human physicist or mathematician has reviewed the work.
+
+sources:
+  - title: "Disproving the Peres conjecture by showing Bell nonlocality from bound entanglement"
+    type: paper
+    relationship: background
+    authors: ["T. Vertesi", "N. Brunner"]
+    url: "https://arxiv.org/abs/1405.4502"
+    author_endorsement: not-contacted
+    note: "Nat. Commun. 5 (2014), 5297. The Bell inequality (4) and the ansatz of the state; the witness here is a different rational state of that type."
+  - title: "All the Bell inequalities"
+    type: paper
+    relationship: background
+    authors: ["A. Peres"]
+    url: "https://doi.org/10.1023/A:1018816310000"
+    note: "Found. Phys. 29 (1999), 589-614. Sections 4-5: the conjecture."
+  - title: "Mixed-state entanglement and distillation: Is there a bound entanglement in nature?"
+    type: paper
+    relationship: background
+    authors: ["M. Horodecki", "P. Horodecki", "R. Horodecki"]
+    url: "https://doi.org/10.1103/PhysRevLett.80.5239"
+    note: "Phys. Rev. Lett. 80 (1998), 5239-5242. Undistillability of states with positive partial transpose."
+  - title: "QICLean"
+    type: repository
+    relationship: background
+    url: "https://github.com/LionSR/QICLean"
+    note: "An earlier Lean proof that PPT density matrices are undistillable (isFiniteCopyUndistillable_of_partialTransposeFst_posSemidef, not_isOperationallyDistillable_isBipartiteLOCCClosure_of_isPPT); the formulation here is independent. Not checked here."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies matrices, positive semidefiniteness, Kronecker products and closed convex hulls."

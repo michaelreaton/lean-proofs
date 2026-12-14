@@ -1,0 +1,97 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Three non-orthogonal sets of photons can bunch anomalously"
+  description: >-
+    We give a Lean-verified counterexample to the three-set extension of Pioge, Novo and Cerf's
+    bunching inequality. Fifteen photons in three equally populated polarization states yield a
+    0.3734% relative increase in the ideal two-output bunching probability. A separate 19-photon
+    example has strictly positive real pairwise overlaps and a 4.2506% relative increase. We
+    found no earlier three-set counterexample in the sources searched. The three states are
+    distinct and pairwise non-orthogonal; four pairwise non-orthogonal states were already known
+    to suffice. No claim is made of a minimum number of photons, of arrival delays, of an
+    experimental observation or of a family of examples.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [quant-ph, math.CO]
+  msc2020: [15A15, 81P40, 81V80]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents found the examples and wrote the Lean proofs; the tables of the permanent
+        computations were generated outside Lean and are checked in the kernel with
+        decide +kernel, so nothing about them is trusted. The author directed the work and takes
+        responsibility for the statements, the proofs and their description. Every proof is
+        checked by the Lean kernel and depends only on propext, Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    An independent review re-printed the axioms, compared the definitions with the arXiv text and
+    the accepted manuscript of the source, re-elaborated fourteen of the Lean modules with cached
+    dependencies, recomputed the permanents exactly by Ryser's formula, and surveyed public prior
+    work. No human mathematician has reviewed the work.
+
+sources:
+  - title: "Limits of multimode bunching for boson sampling validation: anomalous bunching induced by time delays"
+    type: paper
+    relationship: background
+    authors: ["L. J. Pioge", "L. Novo", "N. J. Cerf"]
+    url: "https://arxiv.org/abs/2601.13792v1"
+    author_endorsement: not-contacted
+    note: "arXiv:2601.13792v1; Quantum Sci. Technol. (2026), doi:10.1088/2058-9565/aeae6a. Definitions (1)-(4), inequality (13), the two-set theorem of Appendix B.2 and the three-set question of section III.B.5 and section V."
+  - title: "A counterexample to a question of Bapat and Sunder"
+    type: paper
+    relationship: background
+    authors: ["S. W. Drury"]
+    url: "https://doi.org/10.13001/1081-3810.3178"
+    note: "Electron. J. Linear Algebra 31 (2016), 69-70."
+  - title: "Boson bunching is not maximized by indistinguishable particles"
+    type: paper
+    relationship: background
+    authors: ["B. Seron", "L. Novo", "N. J. Cerf"]
+    url: "https://arxiv.org/abs/2203.01306"
+    note: "Nat. Photonics 17 (2023), 702-709. A seven-photon counterexample with seven distinct internal states in C^2, including an orthogonal pair."
+  - title: "The permanent of a square matrix"
+    type: paper
+    relationship: background
+    authors: ["D. G. Glynn"]
+    url: "https://doi.org/10.1016/j.ejc.2010.01.010"
+    note: "Eur. J. Combin. 31 (2010), 1887-1891. The formula used to compute the permanents."
+  - title: "Sharp exponential rates for permanent-on-top and anomalous boson bunching at fixed rank"
+    type: paper
+    relationship: background
+    authors: ["Anonymous"]
+    url: "https://doi.org/10.5281/zenodo.24550760"
+    note: "Zenodo deposit (2026). Section 7: anomalous bunching with four pairwise non-orthogonal states (twelve photons); section 8 leaves the restriction to the internal states open."
+  - title: "Fourteen photons suffice for arrival-delay-only anomalous bunching"
+    type: paper
+    relationship: background
+    authors: ["Z. He"]
+    url: "https://doi.org/10.5281/zenodo.25026153"
+    note: "Zenodo deposit description (2026). A 14-photon arrival-delay example with nine distinct Gaussian arrival centres."
+  - title: "Anomalous bunching of nearly indistinguishable bosons"
+    type: paper
+    relationship: background
+    authors: ["L. Pioge", "B. Seron", "L. Novo", "N. J. Cerf"]
+    url: "https://arxiv.org/abs/2308.12226v2"
+    note: "arXiv:2308.12226v2 (2024). Drury's eight-photon matrix as used in the compression test outside Lean."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies matrices, permanents, the unitary group and complex numbers."

@@ -1,0 +1,18 @@
+import Solution
+
+#print axioms BoundedInfluence.Statement.main
+#print axioms BoundedInfluence.Statement.nonConvergent
+#print axioms BoundedInfluence.Statement.notEventuallyPeriodic
+#print axioms BoundedInfluence.Statement.noAsymptoticPeriod
+#print axioms BoundedInfluence.Statement.combined
+#print axioms BoundedInfluence.Statement.rational_cycle_33
+#print axioms BoundedInfluence.Statement.rational_cycle_34
+#print axioms BoundedInfluence.Statement.rational_cycle_family
+#print axioms BoundedInfluence.Restated.Statement.nineteen_agents_no_asymptotic_period
+#print axioms BoundedInfluence.Restated.Statement.nineteen_agents_no_periodic_limit
+#print axioms BoundedInfluence.main
+#print axioms BoundedInfluence.combined
+#print axioms BoundedInfluence.rational_cycle_34
+#print axioms BoundedInfluence.rational_cycle_family
+#print axioms BoundedInfluence.Restated.nineteen_agents_no_asymptotic_period
+#print axioms BoundedInfluence.Restated.nineteen_agents_no_periodic_limit
