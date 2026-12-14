@@ -32,6 +32,11 @@ keywords:
   - unilluminable rooms
   - triangular tiling
   - assembly graphs
+  - OEIS
+  - residues
+  - prime factors
+  - repunits
+  - primitive roots
 abstract: >-
   Machine-checked proofs (Lean 4, Mathlib), one project per result. (1) The five-variable
   Selkov model of glycolysis, with positive rate constants, positive total enzyme and whole
@@ -67,3 +72,10 @@ abstract: >-
   of sides of a hole-free lattice room with exactly n >= 1 sources is 12n, and with unbounded
   posts and at least two sources it is 10; in their combinatorial tile model the finite trees that
   are graphs of assemblies are exactly the induced subgraphs of the square grid.
+  (9) A proof of the conjecture recorded in OEIS A381803 on 13 December 2026: if n is neither
+  squarefree nor a prime power, some residue modulo n that is not coprime to n is not the remainder
+  of any positive integer whose prime factors all divide n; with the classification of sets of
+  primes stable under least remainders modulo their own primes and, when they contain 2, twice their
+  odd primes, the two-prime generation criterion, the zero sets of A381803 and A395900, and the
+  common zero set of A381803 and A381804. Michael De Vlieger introduced the residue sequences and
+  the objects they count and posed the A381803 conjecture.

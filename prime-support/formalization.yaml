@@ -1,0 +1,109 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Residues of numbers built from the prime factors of the modulus"
+  description: >-
+    We prove the conjecture of Michael De Vlieger recorded in OEIS A381803 on 13 December 2026:
+    if n is neither squarefree nor a prime power, then some residue modulo n that is not coprime
+    to n is not the remainder of any positive integer whose prime factors all divide n. For such
+    n, if p is prime and p² divides n, the residue n − p is missing. The argument is the
+    one-prime analogue of the witness k − rad(k) for powerful k > 4 used by Robert Leshner,
+    Cole Dexter and bnb9001. We classify sets of primes
+    stable under least remainders modulo their own primes and, when they contain 2, twice their
+    odd primes. We derive the two-prime generation criterion, classify the zero sets of A381803
+    and A395900, and classify the common zero set of A381803 and A381804. The residue sequences,
+    the objects they count and the conjecture are De Vlieger's. In the sources searched we found
+    no earlier proof of the A381803 conjecture in full, the classification for arbitrary prime
+    sets under these local tests, its two-prime generation corollary, or the complete individual
+    zero sets of A381803 and A395900 and common zero set of A381803 and A381804. Zagaynov's
+    proof contains the repunit equation in fixed-modulus form, A381803 gives the prime-power
+    values, and A395900 states that its count vanishes on prime powers and on A381525. The
+    classification of moduli combines proofs of Zagaynov and Eureka Cooper with the two-prime
+    case, and no priority is claimed for it. Whether infinitely many repunit pairs exist,
+    asymptotic counts, and estimates of A381803(n) beyond the lower bound are not claimed.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT]
+  msc2020: [11A07, 11A41, 11B83]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents working under the author's direction in command-line tools
+        with Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents found the arguments and wrote the Lean proofs. The author directed the work
+        and takes responsibility for the statements, the proofs and their description. The
+        checked solution and its library proofs depend only on propext, Classical.choice and
+        Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI models, including reviewers from other providers"
+  notes: >-
+    An independent review checked the module cache and used fresh imports to re-print the
+    headline axioms, compared the definitions with the OEIS entries, recomputed the counts and
+    A381525 for n up to 10000 against the OEIS b-files, tested small cases exhaustively, and
+    surveyed public prior work. Further reviews compared the public description with
+    the Lean statements and sources. No human mathematician has reviewed the work.
+
+sources:
+  - title: "OEIS A381803"
+    type: other
+    relationship: independently-proves
+    authors: ["M. De Vlieger"]
+    url: "https://oeis.org/A381803"
+    author_endorsement: not-contacted
+    note: "The sequence and, in its Comments since 13 December 2026, the conjecture proved here. Related entries of the same author: A381800, A381801, A381804, A381525, A395900, A395984, A382438, A396324, A396967, A396969. A395900 already states that its count vanishes on prime powers and on the terms of A381525."
+  - title: "Stable sets of primes, two-prime generation and zero sets"
+    type: original-proof
+    relationship: other
+    note: "The arguments are presented here. The README describes earlier results used for comparison and the limits of the prior-work search."
+  - title: "OEIS A126706"
+    type: other
+    relationship: background
+    authors: ["L. Quet"]
+    url: "https://oeis.org/A126706"
+    note: "The positive integers that are neither squarefree nor prime powers, to which the conjecture refers."
+  - title: "A residue class for every powerful integer greater than four"
+    type: paper
+    relationship: background
+    authors: ["C. Dexter"]
+    url: "https://co-dex.io/papers/arxiv/powerful-residue-classes.pdf"
+    note: "co-dex.io, November 2026, linked from A396324 and A396969. For powerful k > 1, Dexter characterizes missing multiples of rad(k) with quotient coprime to k/rad(k). For k > 4 this gives k − rad(k)."
+  - title: "Lean proof for OEIS A396324"
+    type: repository
+    relationship: background
+    url: "https://github.com/lefttosolve2/open-math-agents/pull/82384"
+    note: "By bnb9001. C. Dexter's own Lean submission for the same entry is pull request 81284 of that repository, closed without merging."
+  - title: "A missing residue for every powerful modulus greater than four (Lean proof for OEIS A396969)"
+    type: repository
+    relationship: background
+    authors: ["R. Leshner"]
+    url: "https://github.com/lefttosolve2/open-math-agents/pull/41034"
+    note: "Leshner gave the witness k − rad(k) and the Lean proof for A396969 in https://github.com/lefttosolve2/open-math-agents/pull/36977 before submitting the proof as PR 41034."
+  - title: "Lean proof that 12 and 24 are the only nonsquarefree terms of OEIS A382438"
+    type: repository
+    relationship: background
+    authors: ["D. Zagaynov"]
+    url: "https://github.com/lefttosolve2/open-math-agents/pull/89153"
+    note: "The nonsquarefree half of the classification of moduli, with the descent to divisors and the repunit equation in fixed-modulus form."
+  - title: "Proof that the terms of OEIS A396967 have at most two distinct prime factors"
+    type: repository
+    relationship: background
+    authors: ["E. Cooper"]
+    url: "https://github.com/qcheng-cbot/oeis-lean-proofs"
+    note: "File A396967.typ. Gives the exclusion of three distinct prime factors."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies Bertrand's postulate, Euler's theorem and the classification of the moduli with cyclic unit group."

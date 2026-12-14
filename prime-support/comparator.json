@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeSupport.Statement.a381803",
+    "PrimeSupport.Statement.fibreReduction",
+    "PrimeSupport.Statement.missingBound",
+    "PrimeSupport.Statement.supportClassification",
+    "PrimeSupport.Statement.primeGeneration",
+    "PrimeSupport.Statement.modulusClassification",
+    "PrimeSupport.Statement.escape",
+    "PrimeSupport.Statement.zeroClassification",
+    "PrimeSupport.Statement.jointClassification",
+    "PrimeSupport.Statement.formulaCorrections",
+    "PrimeSupport.Statement.threeFactorCover",
+    "PrimeSupport.Statement.shortPrimeStep"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

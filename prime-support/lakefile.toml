@@ -1,0 +1,17 @@
+name = "prime_support"
+version = "0.1.0"
+defaultTargets = ["PrimeSupport", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "PrimeSupport"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
