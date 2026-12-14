@@ -32,63 +32,119 @@ keywords:
   - unilluminable rooms
   - triangular tiling
   - assembly graphs
+  - Peres conjecture
+  - bound entanglement
+  - Bell nonlocality
+  - binary rank
+  - Kronecker power
+  - Watson's conjecture
+  - bounded influence
+  - Hegselmann-Krause model
+  - adjacency matrix
+  - direct product of graphs
+  - pentagulations
+  - plane graphs
+  - rotation systems
+  - boson bunching
+  - permanents
+  - boson sampling
+  - unit disk covering
+  - discrete geometry
+  - computer-assisted proof
+  - Latin rectangles
+  - imbalance
+  - combinatorial designs
+  - picture-hanging puzzles
+  - free groups
+  - block stacking
+  - overhang
+  - statics
   - OEIS
   - residues
   - prime factors
   - repunits
   - primitive roots
-  - block stacking
-  - overhang
-  - statics
-  - boson bunching
-  - permanents
-  - boson sampling
-  - bounded influence
-  - Hegselmann-Krause model
-  - unit disk covering
-  - discrete geometry
-  - computer-assisted proof
-  - Peres conjecture
-  - bound entanglement
-  - Bell nonlocality
-  - picture-hanging puzzles
-  - free groups
 abstract: >-
-  Machine-checked proofs (Lean 4, Mathlib), one project per result. (1) The five-variable
-  Selkov model of glycolysis, with positive rate constants, positive total enzyme and whole
-  cooperativity gamma >= 2, has unbounded positive solutions whenever
-  k_1 v_1 < k_{-3} (k_{-1} + k_2): a conditional affirmative answer to a question stated as open
-  by Brechmann and Rendall (2021). (2) For every finite grid and every nonnegative integer bound of
-  confidence, the discrete Deffuant-Weisbuch opinion chain of Lorenz (arXiv:0806.1587) converges
-  to a fixed point from every initial distribution, as Lorenz conjectured; convergence also
-  follows from the Lyapunov decrement in his proof of Theorem 3.4.2 of his 2007 dissertation and of
-  Theorem 4 of that paper, and the proof here
-  gives explicit l1 bounds from the second moment. (3) The Mertens conjecture is false: a
-  formalisation of the disproof of Odlyzko and te Riele (1985), with M(x) > 1.09 sqrt(x) and
-  M(x) < -1.09 sqrt(x) each for arbitrarily large x, and an explicit bound exp(10^238) on the
-  least positive integer n with M(n)^2 > n, from a certificate that the Lean kernel checks for
-  the first 500 positive critical-line zeros of the zeta function. Known mathematics; the published bound of Kim and
-  Nguyen (arXiv:2502.21021) is far smaller.
+  Machine-checked proofs (Lean 4, Mathlib), one project per result.
+  (1) The five-variable Selkov model of glycolysis, with positive rate constants, positive total
+  enzyme and whole cooperativity gamma >= 2, has unbounded positive solutions whenever k_1 v_1 <
+  k_{-3} (k_{-1} + k_2): a conditional affirmative answer to a question stated as open by Brechmann
+  and Rendall (2021).
+  (2) For every finite grid and every nonnegative integer bound of confidence, the discrete
+  Deffuant-Weisbuch opinion chain of Lorenz (arXiv:0806.1587) converges to a fixed point from every
+  initial distribution, as Lorenz conjectured; convergence also follows from the Lyapunov decrement
+  in his proof of Theorem 3.4.2 of his 2007 dissertation and of Theorem 4 of that paper, and the
+  proof here gives explicit l1 bounds from the second moment.
+  (3) The Mertens conjecture is false: a formalisation of the disproof of Odlyzko and te Riele
+  (1985), with M(x) > 1.09 sqrt(x) and M(x) < -1.09 sqrt(x) each for arbitrarily large x, and an
+  explicit bound exp(10^238) on the least positive integer n with M(n)^2 > n, from a certificate
+  that the Lean kernel checks for the first 500 positive critical-line zeros of the zeta function.
+  Known mathematics; the published bound of Kim and Nguyen (arXiv:2502.21021) is far smaller.
   (4) Among 120-point subsets of the unit sphere in R^4, the vertices of the regular 600-cell
   minimise the energy of every completely monotonic potential of squared distance, uniquely up to
   orthogonal maps for strictly completely monotonic ones: the 600-cell case of the universal
   optimality theorem of Cohn and Kumar (2007), known mathematics.
-  (5) The colouring of R^n that is red exactly when floor(14|x|^2) mod 65 lies in {0, ..., 13}
-  has no red unit 3-term progression and no blue 21-term progression of spacing sqrt(3)/2, which
-  settles the case alpha^2 = 3/4 left open by Leung and Yip (arXiv:2611.12360v1).
-  (6) There is a collision-free planar Newtonian choreography of three unit masses with G = 1
-  and period 2 pi whose common curve stays within 10^-7 of an explicit Fourier polynomial
-  approximating the Moore-Chenciner-Montgomery figure eight; known mathematics, and the solution is
-  not identified with the classical orbit.
+  (5) The colouring of R^n that is red exactly when floor(14|x|^2) mod 65 lies in {0, ..., 13} has
+  no red unit 3-term progression and no blue 21-term progression of spacing sqrt(3)/2, which settles
+  the case alpha^2 = 3/4 left open by Leung and Yip (arXiv:2611.12360v1).
+  (6) There is a collision-free planar Newtonian choreography of three unit masses with G = 1 and
+  period 2 pi whose common curve stays within 10^-7 of an explicit Fourier polynomial approximating
+  the Moore-Chenciner-Montgomery figure eight; known mathematics, and the solution is not identified
+  with the classical orbit.
   (7) A coefficient-space version of Lanford's existence and hyperbolicity result (1982) for the
-  Feigenbaum period-doubling fixed point, with enclosures for alpha and delta, a stable power
-  bound with rate 4/25, and the spectrum outside radius 4/25, which is exactly alpha^2 and delta;
-  known mathematics.
-  (8) On the triangular tiling of de Winter and Tokarsky (arXiv:2611.13226v1), the least number
-  of sides of a hole-free lattice room with exactly n >= 1 sources is 12n, and with unbounded
-  posts and at least two sources it is 10; in their combinatorial tile model the finite trees that
-  are graphs of assemblies are exactly the induced subgraphs of the square grid.
-  (9) A proof of the conjecture recorded in OEIS A381803 on 13 December 2026: if n is neither
+  Feigenbaum period-doubling fixed point, with enclosures for alpha and delta, a stable power bound
+  with rate 4/25, and the spectrum outside radius 4/25, which is exactly alpha^2 and delta; known
+  mathematics.
+  (8) On the triangular tiling of de Winter and Tokarsky (arXiv:2611.13226v1), the least number of
+  sides of a hole-free lattice room with exactly n >= 1 sources is 12n, and with unbounded posts and
+  at least two sources it is 10; in their combinatorial tile model the finite trees that are graphs
+  of assemblies are exactly the induced subgraphs of the square grid.
+  (9) An explicit rational two-qutrit state, invariant under partial transposition, is entangled and
+  undistillable under separable operations with postselection and limits on any number of copies,
+  yet violates the Bell inequality of Vertesi and Brunner (arXiv:1405.4502) by more than 2.65e-4: a
+  formal verification of a counterexample to the Peres conjecture, known mathematics; for all
+  sufficiently large n, product measurements on n copies win an n-fold threshold game with
+  probability > 1 - eps while classical strategies win with probability < eps.
+  (10) The fourth Kronecker power of Watson's 5 x 6 matrix M has binary rank at most 609 < 5^4, so
+  br(M^(x)k) <= 609 * 5^(k-4) < 5^k for every k >= 4 and Conjecture 1 of Watson (arXiv:1603.07779)
+  fails at every k >= 4. It was known to fail from k = 27 on (Nishida), after Obuchi's k >= 33. With
+  br(M) = 5 (Watson) and br(M (x) M) = 25 (Nishida, computer proof), the least failing k is 3 or 4.
+  (11) In the scalar synchronized bounded-influence model of Hegarty, Ognissanti and Wedin
+  (arXiv:2610.37246v1) a trajectory of 19 agents with positive radii and exactly four distinct
+  opinions at every time approaches no periodic sequence; with rational data the same model on 19
+  agents has exact cycles of least period 34 and 34n-1 for every n >= 1.
+  (12) For every integer m >= 2 there is a finite simple graph whose adjacency matrix A has
+  br(A^(x)k) = br(A)^k for all k < m and br(A^(x)k) < br(A)^k for all k >= m, where br is the binary
+  rank; failure at m = 2 was already known (Poindexter 2026). We found no earlier examples with m >=
+  3 in the sources searched.
+  (13) The minimum number of inner pentagons in a 3-connected pentagulation of an n-gon is n + 14
+  for every n >= 13, and for every n >= 19 there are exactly six minimum pentagulations up to
+  isomorphism of plane maps with reflections allowed, with pairwise non-isomorphic graphs; both are
+  checked for spherical rotation systems, and the lower bound uses no computer search.
+  (14) A counterexample to the three-set extension of Pioge, Novo and Cerf's bunching inequality
+  (arXiv:2601.13792v1): fifteen photons in three equally populated polarization states, pairwise
+  non-orthogonal, yield a 0.3734% relative increase in the ideal two-output bunching probability,
+  and a separate 19-photon example with strictly positive real pairwise overlaps a 4.2506% increase;
+  four pairwise non-orthogonal states were already known to suffice.
+  (15) There are 42 rational points that cannot be covered by any family of closed unit disks with
+  pairwise disjoint interiors, even with tangencies allowed; for the open-disk problem of Bundo and
+  Nakai (arXiv:2612.13642v1) the bounds are 12 <= sigma <= 41, improving their upper bound of 42.
+  (16) For each fixed row count k >= 1, the minimum imbalance of a k x n Latin rectangle divided by
+  n^3 converges as n tends to infinity to a constant C_k with 1/12 <= C_k <= 2; convergence for two
+  rows is due to Li and Ganesh (arXiv:2611.06003v1) and the lower bound to Valiyaparampil, and we
+  give an effective proof of convergence for every k, with a finite variational formula and explicit
+  two-sided error bounds, and the upper bound 2, which is independent of k.
+  (17) A threshold-preserving puncturing operation answering question 6 of section 8 of Verhoeff
+  (arXiv:2605.27617v1): below the top threshold a word-independent free-group substitution turns
+  k-out-of-(n + 1) picture-hanging solutions into k-out-of-n ones, with reduced length growing by at
+  most a factor 1 + (2k + 1)/(n + 1) for a suitable choice; at the top threshold no group
+  homomorphism works.
+  (18) In the scalar model of Jung's shield architecture for block stacking, no loaded spine
+  attaining the loaded-spine bound can carry all its counterweights in one tower on a shield for any
+  N >= 52, nor on the first two shields for N >= 36 or on the first shield for N >= 22; Lean
+  verifies the scalar exclusion, and the derivation of the scalar conditions from the architecture
+  is given in writing.
+  (19) A proof of the conjecture recorded in OEIS A381803 on 13 December 2026: if n is neither
   squarefree nor a prime power, some residue modulo n that is not coprime to n is not the remainder
   of any positive integer whose prime factors all divide n; with the classification of sets of
   primes stable under least remainders modulo their own primes and, when they contain 2, twice their
@@ -97,31 +153,3 @@ abstract: >-
   subgroups containing 2 and 3, including the exception at 23, and of prime sets stable under
   reduction modulo their own primes. Michael De Vlieger introduced the residue sequences and the
   objects they count and posed the A381803 conjecture.
-  (10) In the scalar model of Jung's shield architecture for block stacking, no loaded spine
-  attaining the loaded-spine bound can carry all its counterweights in one tower on a shield for any
-  N >= 52, nor on the first two shields for N >= 36 or on the first shield for N >= 22; Lean
-  verifies the scalar exclusion, and the derivation of the scalar conditions from the architecture
-  is given in writing.
-  (11) A counterexample to the three-set extension of Pioge, Novo and Cerf's bunching inequality
-  (arXiv:2601.13792v1): fifteen photons in three equally populated polarization states, pairwise
-  non-orthogonal, yield a 0.3734% relative increase in the ideal two-output bunching probability,
-  and a separate 19-photon example with strictly positive real pairwise overlaps a 4.2506% increase;
-  four pairwise non-orthogonal states were already known to suffice.
-  (12) In the scalar synchronized bounded-influence model of Hegarty, Ognissanti and Wedin
-  (arXiv:2610.37246v1) a trajectory of 19 agents with positive radii and exactly four distinct
-  opinions at every time approaches no periodic sequence; with rational data the same model on 19
-  agents has exact cycles of least period 34 and 34n-1 for every n >= 1.
-  (13) There are 42 rational points that cannot be covered by any family of closed unit disks with
-  pairwise disjoint interiors, even with tangencies allowed; for the open-disk problem of Bundo and
-  Nakai (arXiv:2612.13642v1) the bounds are 12 <= sigma <= 41, improving their upper bound of 42.
-  (14) An explicit rational two-qutrit state, invariant under partial transposition, is entangled
-  and undistillable under separable operations with postselection and limits on any number of
-  copies, yet violates the Bell inequality of Vertesi and Brunner (arXiv:1405.4502) by more than
-  2.65e-4: a formal verification of a counterexample to the Peres conjecture, known mathematics; for
-  all sufficiently large n, product measurements on n copies win an n-fold threshold game with
-  probability > 1 - eps while classical strategies win with probability < eps.
-  (15) A threshold-preserving puncturing operation answering question 6 of section 8 of Verhoeff
-  (arXiv:2605.27617v1): below the top threshold a word-independent free-group substitution turns
-  k-out-of-(n + 1) picture-hanging solutions into k-out-of-n ones, with reduced length growing by at
-  most a factor 1 + (2k + 1)/(n + 1) for a suitable choice; at the top threshold no group
-  homomorphism works.

@@ -1,0 +1,85 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "Binary rank of powers of adjacency matrices: a first failure at any prescribed power"
+  description: >-
+    For every integer m >= 2 there is a finite simple graph whose adjacency matrix A satisfies
+    br(A^(x)k) = br(A)^k for all k < m and br(A^(x)k) < br(A)^k for all k >= m, where br is the
+    binary rank (partition number of the ones). This is proved in Lean 4 with Mathlib on the
+    standard axioms. Let M_n be the vertex-edge incidence matrix of K_n with an all-ones row added
+    (Watson's matrix is M_4). Then br(M_n^(x)k) = (n+1)^k whenever n >= 2(2^k+5^k)+2, and
+    br(M_n^(x)k (x) (M_n^(x)k)^T) = (n+1)^(2k) whenever n >= 2(4*6^k+1+(1+9^k)*9^k). Since
+    br(M_n^(x)n) < (n+1)^n, the least power at which binary rank of M_n fails to be
+    multiplicative tends to infinity with n. Failure at m = 2, even for simple graphs, was
+    already known (Poindexter 2026, Thm 6). We found no earlier examples with m >= 3 in the
+    sources searched.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, cs.CC]
+  msc2020: [05C50, 15B34, 68Q11]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents found the construction and the two lower bounds and wrote the Lean proofs. The
+        author directed the work and takes responsibility for the statements, the proofs and their
+        description. Every proof is checked by the Lean kernel and depends only on propext,
+        Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    An independent review re-elaborated all 22 files from source one at a time, re-printed the
+    axioms, compared the statement with its description, derived and kernel-checked a
+    restatement in Mathlib's own terms, checked the steps of the proof, computed the binary rank
+    of small cases with a SAT solver, and surveyed public prior work. The eventual failure it
+    uses, Watson.Edges.drop, was reviewed with the watson project. No human mathematician has
+    reviewed the work.
+
+sources:
+  - title: "Nonnegative rank vs. binary rank"
+    type: paper
+    relationship: background
+    authors: ["T. Watson"]
+    url: "https://arxiv.org/abs/1603.07779"
+    author_endorsement: not-contacted
+    note: "arXiv:1603.07779. Conjecture 1 and the matrix M_4."
+  - title: "Exact Nonmultiplicativity of Binary Rank under Kronecker Products"
+    type: paper
+    relationship: background
+    authors: ["D. D. Poindexter, Jr."]
+    url: "https://doi.org/10.5281/zenodo.21669565"
+    author_endorsement: not-contacted
+    note: "Zenodo, concept DOI 10.5281/zenodo.21669565, v1.0.0 of 29 July 2026. Theorem 6: a simple bipartite graph whose adjacency matrix S has br(S) = 10 and br(S (x) S) = 96, a first failure at m = 2."
+  - title: "Watson's Binary-Rank Conjecture Is False: Kronecker Powers of a Rank-Five 0/1 Matrix Need Only 4^{k+o(k)} Rectangles"
+    type: paper
+    relationship: background
+    authors: ["Y. Obuchi"]
+    url: "https://doi.org/10.5281/zenodo.24586599"
+    author_endorsement: not-contacted
+    note: "Zenodo, concept DOI 10.5281/zenodo.24586599, v1.0.1 of 27 November 2026. Corollary 7 gives an eventual saving below the number of rows raised to the power k for powers of the augmented incidence matrix of every finite loopless multigraph. For the complete-incidence matrices used here, that is an eventual failure of multiplicativity once the base rank equals the row count."
+  - title: "Computer-verified results on the binary rank of Kronecker powers and on point sets with no three collinear in the 7 x 7 x 7 grid"
+    type: paper
+    relationship: background
+    authors: ["N. Nishida"]
+    url: "https://arxiv.org/abs/2612.00585v1"
+    author_endorsement: not-contacted
+    note: "arXiv:2612.00585v1, 1 December 2026. br(M_4 (x) M_4) = 25 by a computer proof."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies simple graphs, finite types, cardinalities and big operators."

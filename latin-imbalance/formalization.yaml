@@ -1,0 +1,89 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "The limiting cubic imbalance of Latin rectangles"
+  description: >-
+    For each fixed positive row count k, the minimum imbalance of a k × n Latin rectangle divided
+    by n³ converges as n → ∞ to a constant C_k with 1/12 ≤ C_k ≤ 2. Convergence for two rows is
+    due to Li and Ganesh, whose upper bounds for C_k grow with k and are smaller than 2 for
+    k ≤ 288, and the lower bound is due to Valiyaparampil. We give an effective proof of
+    convergence for every k, with a finite variational formula and explicit two-sided error
+    bounds, and the upper bound 2, which is independent of k. The lower bound and its Lean proof
+    are Valiyaparampil's (1 December 2026) and are re-proved here; no priority is claimed for
+    them. The exact constants and the transition to squares are not claimed.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05B15, 05B40]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents found the construction and wrote the Lean proofs. The author directed the work
+        and takes responsibility for the statements, the proofs and their description. Every
+        proof is checked by the Lean kernel and depends only on propext, Classical.choice and
+        Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    For the base modules, an independent review re-elaborated the eight Lean modules, re-printed
+    the axioms, compared the definitions with the source, audited the lower and upper proofs,
+    computed exact minima for 34 small sizes, rebuilt the construction independently and checked
+    it at eleven widths, and surveyed public prior work, which found the earlier lower bound
+    credited here. For the eleven extension modules, an independent review read the route of
+    every proof, imported the compiled modules in a fresh file to restate the claims and print
+    their axioms, computed exact minima for two rows up to width 13 and for one row up to width
+    2000, tested the repair lemma on 444 exact instances, and searched public prior work again.
+    No human mathematician has reviewed the work.
+
+sources:
+  - title: "How Unbalanced Must a Latin Rectangle Be?"
+    type: paper
+    relationship: background
+    authors: ["Z. Li", "V. Ganesh"]
+    url: "https://arxiv.org/abs/2611.06003v1"
+    author_endorsement: not-contacted
+    note: "arXiv:2611.06003v1 (2026). The definitions of section 2, Theorem 5, Proposition 6, Remark 7, Proposition 10 (convergence for two rows) and Problem (4) of section 10."
+  - title: "A uniform cubic lower bound for Latin rectangle imbalance"
+    type: paper
+    relationship: background
+    authors: ["T. Valiyaparampil"]
+    url: "https://github.com/troytsv/project-lemma/releases/tag/latin-rectangle-imbalance-v1.0.0"
+    note: "Project Lemma, release latin-rectangle-imbalance-v1.0.0, 1 December 2026, manuscript and Lean proof. The finite lower bound, the constant 1/12 and the median-cut argument, re-proved here."
+  - title: "A spectral answer to Li and Ganesh's row-bound question for perfectly balanced Latin rectangles"
+    type: paper
+    relationship: background
+    authors: ["H. Ma", "W. Zhang"]
+    url: "https://doi.org/10.5281/zenodo.24637833"
+    note: "Zenodo deposit, 28 November 2026. The signed-cut identity."
+  - title: "Finite bounds for two-row Latin rectangle imbalance"
+    type: paper
+    relationship: background
+    authors: ["T. Valiyaparampil"]
+    url: "https://github.com/troytsv/project-lemma/releases/tag/two-row-latin-imbalance-v3.0.2"
+    note: "Project Lemma, release two-row-latin-imbalance-v3.0.2, 12 December 2026. The interval for the two-row limit."
+  - title: "Musings on constructions of optimal Latin hypercube designs with flexible sizes"
+    type: paper
+    relationship: background
+    authors: ["H. Wang", "Q. Xiao", "A. Mandal"]
+    url: "https://arxiv.org/abs/2010.09154v3"
+    note: "arXiv:2010.09154v3. The Williams transformation (4), which the folded orders of the constructions extend."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies permutations, finite sums, gcds, expectations over finite types, limits inferior and superior and convergence."

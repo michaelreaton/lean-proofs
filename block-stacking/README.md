@@ -117,7 +117,8 @@ three statements, their library proofs, `checkN_sound`, `tail_noTower`, the six 
 four Table 1 checks; they use `propext`, `Classical.choice` and `Quot.sound` only. The 234
 certificates in the 26 certificate files are checked by kernel evaluation (`decide +kernel`);
 there is no `native_decide` and no added axiom. `lake comparator --config comparator.json`
-accepted the solution, ending with `Your solution is okay!`.
+accepted the solution, ending with `Your solution is okay!`. The recorded full check of this
+project took about 92 minutes, including the build and the comparator.
 
 ## How the proof goes
 

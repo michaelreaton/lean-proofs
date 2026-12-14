@@ -1,0 +1,77 @@
+# Metadata in the mathlib-initiative formalization.yaml format, version 0.4.
+version: v0.4
+
+project:
+  name: "A 609-rectangle partition for the fourth power of Watson's matrix"
+  description: >-
+    The fourth Kronecker power of Watson's 5x6 matrix M (Conjecture 1 of arXiv:1603.07779) has
+    binary rank at most 609 < 625 = 5^4, by an explicit partition into 609 all-ones rectangles.
+    Consequently br(M^(x)k) <= 609 * 5^(k-4) < 5^k for every k >= 4, so Watson's conjecture fails at
+    every k >= 4. Previously it was known to fail from k = 27 on (Nishida), after Obuchi's k >= 33.
+    Together with br(M) = 5 (Watson) and br(M (x) M) = 25 (Nishida, computer proof), the least
+    failing k is 3 or 4. The construction refines Obuchi's parity-check construction. The
+    fourth-power theorem gives an upper bound of 609. The exact rank and optimality of the
+    609-rectangle partition remain unresolved here; the cube is not decided, and the cited
+    equalities at k = 1 and k = 2 are not formalised here. No earlier statement of a failure below k
+    = 27 was found; no priority claim is made.
+  authors:
+    - "Michael R. Eaton"
+  responsible_maintainers:
+    - "Michael R. Eaton"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, cs.CC]
+  msc2020: [15B34, 05C70, 68Q11]
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents (large language models from more than one provider, run in agentic
+        command-line tools with a Lean toolchain) working under the author's direction, with
+        Lean 4.36.0 and Mathlib v4.36.0.
+      notes: >-
+        The agents found the construction and wrote the Lean proofs. The author directed the work
+        and takes responsibility for the statements, the proofs and their description. Small
+        finite facts are decided in the kernel with decide +kernel. Every proof is checked by the
+        Lean kernel and depends only on propext, Classical.choice and Quot.sound.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "An AI model from a different provider than the authoring agents"
+  notes: >-
+    The review re-printed the axioms, re-elaborated the main files from source, compared the
+    matrix and the definitions with Watson's paper, checked the 609-rectangle partition cell by
+    cell with an independent program, tested the general layer and multigraph statements on small
+    cases with an independent SAT encoding, compared the construction with Obuchi's, and surveyed
+    public prior work. No human mathematician has reviewed the work.
+
+sources:
+  - title: "Nonnegative rank vs. binary rank"
+    type: paper
+    relationship: background
+    authors: ["T. Watson"]
+    url: "https://arxiv.org/abs/1603.07779"
+    author_endorsement: not-contacted
+    note: "arXiv:1603.07779. Theorem 2(2) and its matrix (page 9 of the arXiv PDF) and Conjecture 1 (page 10)."
+  - title: "Watson's Binary-Rank Conjecture Is False: Kronecker Powers of a Rank-Five 0/1 Matrix Need Only 4^{k+o(k)} Rectangles"
+    type: paper
+    relationship: background
+    authors: ["Y. Obuchi"]
+    url: "https://doi.org/10.5281/zenodo.24586599"
+    author_endorsement: not-contacted
+    note: "Zenodo, concept DOI 10.5281/zenodo.24586599, v1.0.1 of 27 November 2026. The first disproof of Conjecture 1, for every k >= 33, and the parity-check construction (Theorem 1 and Lemma 2) that the construction here refines."
+  - title: "Computer-verified results on the binary rank of Kronecker powers and on point sets with no three collinear in the 7 x 7 x 7 grid"
+    type: paper
+    relationship: background
+    authors: ["N. Nishida"]
+    url: "https://arxiv.org/abs/2612.00585v1"
+    author_endorsement: not-contacted
+    note: "arXiv:2612.00585v1, 1 December 2026. Failure for every k >= 27 (Theorem 2) and br(M (x) M) = 25 by a computer proof (Theorem 3)."
+  - title: "Mathlib v4.36.0"
+    type: repository
+    relationship: background
+    url: "https://github.com/leanprover-community/mathlib4/tree/v4.36.0"
+    note: "Supplies finite types, cardinalities and big operators."

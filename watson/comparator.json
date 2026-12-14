@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Watson.Statement.watson_partition",
+    "Watson.Statement.watson_four",
+    "Watson.Statement.watson_drop",
+    "Watson.Edges.Statement.paired_bound",
+    "Watson.Cube.Statement.must_mix"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

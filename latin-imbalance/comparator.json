@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LatinImbalanceFull.Statement.main",
+    "LatinImbalanceFull.Statement.refinement",
+    "LatinImbalanceFull.Statement.repair"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

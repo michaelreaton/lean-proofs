@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Pentagulation.Hand.Statement.isLeast_add_fourteen",
+    "Pentagulation.Hand.Statement.add_fourteen_le",
+    "Pentagulation.Statement.admits_add_fourteen",
+    "Pentagulation.Six.Statement.six_theorem",
+    "Pentagulation.Six.Statement.six_graphs_theorem",
+    "Pentagulation.Six.Statement.audit_count",
+    "Pentagulation.Six.Statement.audit_graph_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
